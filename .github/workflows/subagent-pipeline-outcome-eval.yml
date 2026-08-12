@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: bash skills/engineering/subagent-pipeline/eval/run-eval.sh --dry-run
+      - run: bash eval/engineering/subagent-pipeline/run-eval.sh --dry-run
 
   outcome-harness:
     if: github.event_name == 'schedule' || inputs.run_harness
@@ -41,8 +41,8 @@ jobs:
           test -n "$SUBAGENT_PIPELINE_EVAL_RUNNER"
           test -n "$SUBAGENT_PIPELINE_EVAL_IMAGE"
           test -n "$SUBAGENT_PIPELINE_EVAL_MODEL"
-          python3 skills/engineering/subagent-pipeline/eval/run_harness.py --runner "$SUBAGENT_PIPELINE_EVAL_RUNNER" --image "$SUBAGENT_PIPELINE_EVAL_IMAGE" --model "$SUBAGENT_PIPELINE_EVAL_MODEL" --output subagent-pipeline-outcome-results.json
-          python3 skills/engineering/subagent-pipeline/eval/validate-harness-results.py --results subagent-pipeline-outcome-results.json
+          python3 eval/engineering/subagent-pipeline/run_harness.py --runner "$SUBAGENT_PIPELINE_EVAL_RUNNER" --image "$SUBAGENT_PIPELINE_EVAL_IMAGE" --model "$SUBAGENT_PIPELINE_EVAL_MODEL" --output subagent-pipeline-outcome-results.json
+          python3 eval/engineering/subagent-pipeline/validate-harness-results.py --results subagent-pipeline-outcome-results.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

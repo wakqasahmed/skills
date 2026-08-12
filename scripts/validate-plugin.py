@@ -26,11 +26,13 @@ if listed != actual:
 
 missing_check_commands = []
 for skill_path in (root / "skills").glob("*/*/SKILL.md"):
-    if "references/checks.md" not in skill_path.read_text():
-        continue
-    checks_path = skill_path.parent / "references" / "checks.md"
-    if not checks_path.is_file():
-        missing_check_commands.append(str(checks_path.relative_to(root)))
+    for match in re.finditer(r"`([^`]*references/checks\.md)`", skill_path.read_text()):
+        checks_path = (skill_path.parent / match.group(1)).resolve()
+        if not checks_path.is_file():
+            try:
+                missing_check_commands.append(str(checks_path.relative_to(root)))
+            except ValueError:
+                missing_check_commands.append(str(checks_path))
 
 if missing_check_commands:
     raise SystemExit("Skills reference missing check commands: " + ", ".join(missing_check_commands))
@@ -41,9 +43,6 @@ if readme.count(canonical_install) != 1:
     raise SystemExit("README must contain exactly one canonical install path")
 
 taxonomy = {
-    "Agentic Commerce": {"agentic-commerce"},
-    "AI Visibility": {"ai-visibility"},
-    "Email Marketing": {"email-marketing"},
     "Engineering Workflow": {"engineering"},
     "PHP/Laravel/Filament": {"php", "laravel", "filament"},
     "Productivity/Product": {"productivity", "product"},
@@ -100,8 +99,6 @@ if navigation_errors:
 former_source_repos = (
     "wakqasahmed/ai-visibility-skills",
     "wakqasahmed/agentic-commerce-skills",
-    "wakqasahmed/ai-engineering-workflow-skills",
-    "wakqasahmed/php-laravel-filament-skills",
     "wakqasahmed/email-marketing-skills",
 )
 
