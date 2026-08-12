@@ -46,36 +46,11 @@ class ValidatePluginTest(unittest.TestCase):
             ],
         )
 
-    def test_open_code_review_workflow_contract(self) -> None:
-        workflow = (
-            REPOSITORY_ROOT / ".github" / "workflows" / "open-code-review.yml"
-        ).read_text()
-
-        self.assertIn("pull_request:\n    types: [opened, synchronize, reopened]", workflow)
-        self.assertNotIn("pull_request_target:", workflow)
-        self.assertIn("contents: read", workflow)
-        self.assertIn("pull-requests: write", workflow)
-        self.assertIn("uses: alibaba/open-code-review@v1.7.12", workflow)
-        self.assertIn(
-            "if: github.event.pull_request.head.repo.full_name == github.repository",
-            workflow,
+    def test_open_code_review_workflow_removed(self) -> None:
+        self.assertFalse(
+            (REPOSITORY_ROOT / ".github" / "workflows" / "open-code-review.yml").exists()
         )
-        ocr_inputs = re.findall(
-            r"^          (llm_(?:url|auth_token|model|use_anthropic)): (.+)$",
-            workflow,
-            flags=re.MULTILINE,
-        )
-        self.assertEqual(
-            ocr_inputs,
-            [
-                ("llm_url", "${{ vars.OCR_LLM_URL }}"),
-                ("llm_auth_token", "${{ secrets.OCR_LLM_AUTH_TOKEN }}"),
-                ("llm_model", "${{ vars.OCR_LLM_MODEL }}"),
-                ("llm_use_anthropic", "${{ vars.OCR_USE_ANTHROPIC }}"),
-            ],
-        )
-        self.assertIn("sticky_summary: 'true'", workflow)
-        self.assertIn("incremental: 'true'", workflow)
+        self.assertFalse((REPOSITORY_ROOT / ".opencodereview" / "rule.json").exists())
 
     def test_aggregate_sync_commits_manifest_on_drift(self) -> None:
         workflow = (
