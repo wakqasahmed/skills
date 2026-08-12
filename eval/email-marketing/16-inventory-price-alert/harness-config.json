@@ -1,8 +1,0 @@
-{
-  "runner": "eval/16-inventory-price-alert/harness_runner.py",
-  "runner_sha256": "8391eac952f031f67134317f6536fbf4a86b28860badac82ad27e7bccb3d0da9",
-  "expected_metadata": {
-    "model_version": "inventory-price-alert-agent-v1",
-    "harness_version": "inventory-price-alert-runner-v1"
-  }
-}

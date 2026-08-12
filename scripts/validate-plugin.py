@@ -43,9 +43,6 @@ if readme.count(canonical_install) != 1:
     raise SystemExit("README must contain exactly one canonical install path")
 
 taxonomy = {
-    "Agentic Commerce": {"agentic-commerce"},
-    "AI Visibility": {"ai-visibility"},
-    "Email Marketing": {"email-marketing"},
     "Engineering Workflow": {"engineering"},
     "PHP/Laravel/Filament": {"php", "laravel", "filament"},
     "Productivity/Product": {"productivity", "product"},
@@ -102,8 +99,6 @@ if navigation_errors:
 former_source_repos = (
     "wakqasahmed/ai-visibility-skills",
     "wakqasahmed/agentic-commerce-skills",
-    "wakqasahmed/ai-engineering-workflow-skills",
-    "wakqasahmed/php-laravel-filament-skills",
     "wakqasahmed/email-marketing-skills",
 )
 
@@ -139,7 +134,6 @@ aggregate_sync_paths = {
     Path(".github/workflows/sync-check.yml"),
     Path("scripts/sync-from-source.sh"),
     Path("scripts/sync-plugin-manifest.py"),
-    Path("scripts/rewrite-cross-pack-links.py"),
 }
 for path, content in tracked_text_files():
     for repo in former_source_repos:

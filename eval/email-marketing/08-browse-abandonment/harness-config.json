@@ -1,8 +1,0 @@
-{
-  "runner": "eval/08-browse-abandonment/harness_runner.py",
-  "runner_sha256": "5043ea0bb5d62874e2af0952237e63cf876e6cef68b0eb5e12fac8779fda2413",
-  "expected_metadata": {
-    "model_version": "browse-abandonment-agent-v1",
-    "harness_version": "browse-abandonment-runner-v1"
-  }
-}

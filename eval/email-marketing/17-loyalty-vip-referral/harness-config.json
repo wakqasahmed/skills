@@ -1,8 +1,0 @@
-{
-  "runner": "eval/17-loyalty-vip-referral/harness_runner.py",
-  "runner_sha256": "3cca332abd5fa4c8224cedb1631c935a517526e3135956625f46cabea8d86233",
-  "expected_metadata": {
-    "model_version": "loyalty-vip-referral-agent-v1",
-    "harness_version": "loyalty-vip-referral-runner-v1"
-  }
-}

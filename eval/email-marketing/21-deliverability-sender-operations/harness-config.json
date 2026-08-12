@@ -1,8 +1,0 @@
-{
-  "runner": "eval/21-deliverability-sender-operations/harness_runner.py",
-  "runner_sha256": "a515bae6733a4a8f9700d40fcdc52f068090b8f2f60e11e34e75c94c5a0182e7",
-  "expected_metadata": {
-    "model_version": "deliverability-sender-operations-agent-v1",
-    "harness_version": "deliverability-sender-operations-runner-v1"
-  }
-}

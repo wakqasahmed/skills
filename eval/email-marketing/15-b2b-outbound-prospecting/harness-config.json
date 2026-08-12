@@ -1,8 +1,0 @@
-{
-  "runner": "eval/15-b2b-outbound-prospecting/harness_runner.py",
-  "runner_sha256": "96e67a5518914026d6ccc11b634af197e94ed535885a4e73a39684182901bea0",
-  "expected_metadata": {
-    "model_version": "b2b-outbound-prospecting-agent-v1",
-    "harness_version": "b2b-outbound-prospecting-runner-v1"
-  }
-}

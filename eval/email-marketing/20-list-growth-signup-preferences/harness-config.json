@@ -1,8 +1,0 @@
-{
-  "runner": "eval/20-list-growth-signup-preferences/harness_runner.py",
-  "runner_sha256": "cd253fbbf81ef6e5cb16efd24468c0ef97fabcb77650db51d1421ba39bd4fc0a",
-  "expected_metadata": {
-    "model_version": "list-growth-signup-preferences-agent-v1",
-    "harness_version": "list-growth-signup-preferences-runner-v1"
-  }
-}

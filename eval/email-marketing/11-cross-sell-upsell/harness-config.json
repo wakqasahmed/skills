@@ -1,8 +1,0 @@
-{
-  "runner": "eval/11-cross-sell-upsell/harness_runner.py",
-  "runner_sha256": "57929b839f0c2d702b7c1b88c548a79e660a55d4ff65d2dd4d382c844c2c4b69",
-  "expected_metadata": {
-    "model_version": "cross-sell-upsell-agent-v1",
-    "harness_version": "cross-sell-upsell-runner-v1"
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "runner": "eval/19-lifecycle-orchestration/harness_runner.py",
-  "runner_sha256": "84e025e8428f3fb6967ae6db65e84e538ea839113cbc8ea6ae2784e71d832b05",
-  "expected_metadata": {
-    "model_version": "lifecycle-orchestration-agent-v1",
-    "harness_version": "lifecycle-orchestration-runner-v1"
-  }
-}
