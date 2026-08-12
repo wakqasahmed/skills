@@ -138,3 +138,35 @@ bash support/ai-engineering-workflow/scripts/test-install-user.sh
 ## Security
 
 Skills are Markdown instruction files, not executable code. See [SECURITY.md](SECURITY.md) for what that means, which skills instruct running shell commands or fetching URLs, and how to report a concern.
+
+## Fund the real harness runs
+
+Every skill across this portfolio has (or is getting) two layers of evaluation:
+
+1. **Deterministic layer** — runs on every PR, free, no model calls. Checks the skill's non-negotiable rules are intact and scores a frozen held-out fixture against a pass-rate threshold.
+2. **Harness layer** — a manually-dispatched run of a real agent twice (skill enabled vs. disabled), measuring the outcome delta. This is the layer that costs real, metered inference money and the only part this appeal is for. Building each eval (fixtures, contract checks, wiring) is engineering time, already covered by the tooling used to do it — not part of this ask.
+
+A real harness run costs roughly **$1–2 per skill** (calibrated against [`ai-visibility-skills#22`](https://github.com/wakqasahmed/ai-visibility-skills/pull/35), a harness that's actually been built and costed: 10 fixtures × 4 trials × 2 conditions = 80 model calls). Here's the honest portfolio-wide picture as of 2026-08-12:
+
+| Repo | Skills | Harness layer | Real run done | Illustrative target |
+|---|---|---|---|---|
+| [`email-marketing-skills`](https://github.com/wakqasahmed/email-marketing-skills) | 22 | Built for all 22, gated-dormant | 0 of 22 | $100 |
+| [`ai-visibility-skills`](https://github.com/wakqasahmed/ai-visibility-skills) | 8 | Built for all 8, gated-dormant | 1 of 8 | $35 |
+| [`agentic-commerce-skills`](https://github.com/wakqasahmed/agentic-commerce-skills) | 10 | Built for all 10, gated-dormant | 0 of 10 | $50 |
+| [`ai-engineering-workflow-skills`](https://github.com/wakqasahmed/ai-engineering-workflow-skills) | 14 | 5 merged, 7 more open in review, 2 not started | 0 of 14 | $65 |
+| [`lead-generation-skills`](https://github.com/wakqasahmed/lead-generation-skills) | 11 | Not started (deterministic contract checks only) | 0 of 11 | $55 |
+| [`blog-writing-skills`](https://github.com/wakqasahmed/blog-writing-skills) | 17 | Not started (deterministic contract checks only) | 0 of 17 | $85 |
+| [`video-production-skills`](https://github.com/wakqasahmed/video-production-skills) | 6 | Not started (deterministic contract checks only) | 0 of 6 | $30 |
+| [`php-laravel-filament-skills`](https://github.com/wakqasahmed/php-laravel-filament-skills) | 7 | Not started | 0 of 7 | $35 |
+| **Total** | **95** | | | **$455** |
+
+Each figure covers several full passes per repo with room to iterate, re-run after skill updates, and compare more than one model — not a bare single run. This table is an estimate, not a locked budget; revise any single repo's number down once its harness is built and its real fixture/trial counts are known.
+
+If this evaluation approach is useful to you — or you just want to see real numbers behind these skills' claims — you can help fund it. Ko-fi, Open Collective, and GitHub Sponsors were evaluated and ruled out: none currently support payouts to Pakistan, where this work is done. Crypto is the primary option instead:
+
+- **Bitcoin (BTC):** `bc1p5xqamscrz7nu0d8jdmj748rj75sk8khtyxypn3qvsdjms4t4uw2qsjn0he`
+- **Ethereum (ETH) / any ERC-20 including stablecoins:** `0x59bc573e414D62d44461234dEf438247dfc3Cf6A`
+
+Both are dedicated addresses used only for this sponsorship appeal, kept separate from personal funds, so incoming donations stay easy to account for. Double-check every character against this page before sending — addresses are not recoverable if mistyped, and this repo does not accept responsibility for funds sent to a wrong or spoofed address copied from elsewhere.
+
+This is the single funding page for the whole portfolio — every other repo's README links back here rather than duplicating this table.
