@@ -11,6 +11,9 @@ from pathlib import Path
 
 
 EVAL = Path(__file__).parent
+_eval_parts = EVAL.resolve().parts
+_eval_index = _eval_parts.index("eval")
+SKILL_MD = Path(*_eval_parts[:_eval_index]) / "skills" / Path(*_eval_parts[_eval_index + 1:]) / "SKILL.md"
 FIXTURES = EVAL / "fixtures" / "held-out-scenarios.json"
 RUNNER_INPUTS = EVAL / "fixtures" / "runner-inputs.json"
 RUNNER_CONTRACT = EVAL / "fixtures" / "runner-output-schema.json"
@@ -55,10 +58,7 @@ def prepare_workspace(workspace: Path, runner: Path, condition: str) -> None:
     shutil.copy2(runner, workspace / "runner")
     (workspace / "runner").chmod(0o755)
     if condition == "enabled":
-        _parts = EVAL.resolve().parts
-        _eval_index = _parts.index("eval")
-        _skill_dir = Path(*_parts[:_eval_index]) / "skills" / Path(*_parts[_eval_index + 1 :])
-        shutil.copy2(_skill_dir / "SKILL.md", workspace / "SKILL.md")
+        shutil.copy2(SKILL_MD, workspace / "SKILL.md")
 
 
 def isolated_command(

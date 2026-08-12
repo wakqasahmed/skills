@@ -31,7 +31,7 @@ Treat placeholders such as `TBD`, `TODO`, `pending`, `unknown`, `N/A`, or a gene
 
 ## Customer communication delegation
 
-When a finding requires a customer communication workflow, Agentic Commerce supplies the authoritative event, verified recipient binding, order or product facts, and permitted action boundaries. Delegate channel execution to the [Email Marketing skills](../../email-marketing/):
+When a finding requires a customer communication workflow, Agentic Commerce supplies the authoritative event, verified recipient binding, order or product facts, and permitted action boundaries. Delegate channel execution to the [Email Marketing skills pack](../../email-marketing/):
 
 - Route verified events for receipts, shipping, cancellations, refunds, accounts, and service status to `14-transactional-service`.
 - Route optional post-purchase education to `09-post-purchase-customer-success` and verified inventory or price events to `16-inventory-price-alert`.

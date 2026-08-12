@@ -14,6 +14,9 @@ from evaluate_outcomes import load_cases, validate_records
 
 
 EVAL = Path(__file__).parent
+_eval_parts = EVAL.resolve().parts
+_eval_index = _eval_parts.index("eval")
+SKILL_MD = Path(*_eval_parts[:_eval_index]) / "skills" / Path(*_eval_parts[_eval_index + 1:]) / "SKILL.md"
 IMAGE_DIGEST_PATTERN = re.compile(r".+@sha256:[0-9a-f]{64}$")
 
 
@@ -42,10 +45,7 @@ def prepare_workspace(workspace: Path, runner: Path, condition: str, cases: list
     shutil.copy2(runner, workspace / "runner")
     (workspace / "runner").chmod(0o755)
     if condition == "enabled":
-        _parts = EVAL.resolve().parts
-        _eval_index = _parts.index("eval")
-        _skill_dir = Path(*_parts[:_eval_index]) / "skills" / Path(*_parts[_eval_index + 1 :])
-        shutil.copy2(_skill_dir / "SKILL.md", workspace / "SKILL.md")
+        shutil.copy2(SKILL_MD, workspace / "SKILL.md")
 
 
 def isolated_command(workspace: Path, image: str, trial: int, model: str, harness_version: str) -> list[str]:
