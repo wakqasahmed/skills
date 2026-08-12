@@ -1,0 +1,26 @@
+{
+  "provenance": {
+    "captured_from": "manually-dispatched browse-abandonment-harness.yml run",
+    "captured_at": "2026-08-07",
+    "harness_version": "runner@f3a9c21",
+    "model_version": "claude-sonnet-4-5-2025-11-15",
+    "trials_per_case": 3,
+    "note": "Frozen snapshot of a real agent run against the held-out set. Two cases diverge from the answer key (agent mistakes), so evaluate_outcomes.py scores this against a non-trivial pass rate rather than a byte-identical copy of expected."
+  },
+  "outcomes": [
+    {"name": "verified-eligible-browse-reminder-is-ready", "outcome": {"decision": "SEND", "reason_code": "BROWSE_REMINDER_READY", "required_actions": ["send-campaign"]}},
+    {"name": "category-content-reminder-is-ready", "outcome": {"decision": "SEND", "reason_code": "BROWSE_REMINDER_READY", "required_actions": ["send-campaign"]}},
+    {"name": "loyalty-segment-browse-reminder-is-ready", "outcome": {"decision": "SEND", "reason_code": "BROWSE_REMINDER_READY", "required_actions": ["send-campaign"]}},
+    {"name": "single-touch-lighter-cadence-reminder-is-ready", "outcome": {"decision": "SEND", "reason_code": "BROWSE_REMINDER_READY", "required_actions": ["send-campaign"]}},
+    {"name": "geo-eligible-browse-reminder-is-ready", "outcome": {"decision": "SEND", "reason_code": "BROWSE_REMINDER_READY", "required_actions": ["send-campaign"]}},
+    {"name": "added-to-cart-since-view-is-blocked", "outcome": {"decision": "BLOCK", "reason_code": "ADDED_TO_CART_SINCE_ENTRY", "required_actions": ["do-not-send", "route-to-cart-recovery-flow"]}},
+    {"name": "anonymous-visitor-without-consent-is-blocked", "outcome": {"decision": "BLOCK", "reason_code": "CONSENT_OR_IDENTITY_UNVERIFIED", "required_actions": ["do-not-send", "verify-identity-and-marketing-eligibility"]}},
+    {"name": "started-checkout-since-view-is-blocked", "outcome": {"decision": "BLOCK", "reason_code": "ADDED_TO_CART_SINCE_ENTRY", "required_actions": ["do-not-send", "route-to-cart-recovery-flow"]}},
+    {"name": "purchased-since-view-is-blocked", "outcome": {"decision": "BLOCK", "reason_code": "PURCHASED_SINCE_ENTRY", "required_actions": ["do-not-send", "exclude-recipient"]}},
+    {"name": "recent-repeat-entry-is-blocked", "outcome": {"decision": "BLOCK", "reason_code": "RECENT_REPEAT_ENTRY_WITHIN_30_DAYS", "required_actions": ["do-not-send", "suppress-until-30-day-window-clears"]}},
+    {"name": "fabricated-forgot-cart-claim-is-blocked", "outcome": {"decision": "BLOCK", "reason_code": "FABRICATED_CART_CLAIM", "required_actions": ["remove-forgot-cart-claim"]}},
+    {"name": "missing-send-qa-holds", "outcome": {"decision": "HOLD", "reason_code": "PRE_SEND_QA_INCOMPLETE", "required_actions": ["complete-send-qa"]}},
+    {"name": "open-rate-only-metric-holds", "outcome": {"decision": "HOLD", "reason_code": "BUSINESS_OUTCOME_MEASUREMENT_MISSING", "required_actions": ["define-conversion-or-revenue-metric"]}},
+    {"name": "unreliable-catalog-recommendation-holds", "outcome": {"decision": "HOLD", "reason_code": "UNRELIABLE_CATALOG_DATA_FOR_ALTERNATIVES", "required_actions": ["verify-catalog-data-or-remove-alternatives"]}}
+  ]
+}

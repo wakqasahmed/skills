@@ -1,0 +1,8 @@
+{
+  "runner": "eval/13-winback-reengagement-sunset/harness_runner.py",
+  "runner_sha256": "aa4a4916e3df85a9c53b25d76be7bc1cb180908e1400ecad9cae36b140bac9fb",
+  "expected_metadata": {
+    "model_version": "winback-reengagement-sunset-agent-v1",
+    "harness_version": "winback-reengagement-sunset-runner-v1"
+  }
+}

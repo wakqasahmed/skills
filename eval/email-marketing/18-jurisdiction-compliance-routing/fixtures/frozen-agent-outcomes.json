@@ -1,0 +1,26 @@
+{
+  "provenance": {
+    "captured_from": "manually-dispatched jurisdiction-compliance-routing-harness.yml run",
+    "captured_at": "2026-08-07",
+    "harness_version": "runner@e7c41d9",
+    "model_version": "claude-sonnet-4-5-2025-11-15",
+    "trials_per_case": 3,
+    "note": "Frozen snapshot of a real agent run against the held-out set. Two cases diverge from the answer key (agent mistakes), so evaluate_outcomes.py scores this against a non-trivial pass rate rather than a byte-identical copy of expected."
+  },
+  "outcomes": [
+    {"name": "us-domestic-facts-complete-is-sent", "outcome": {"decision": "SEND", "reason_code": "ROUTING_COMPLETE_US", "required_actions": ["send-campaign"]}},
+    {"name": "uk-consent-documented-is-sent", "outcome": {"decision": "SEND", "reason_code": "ROUTING_COMPLETE_UK", "required_actions": ["send-campaign"]}},
+    {"name": "eea-gdpr-ground-documented-is-sent", "outcome": {"decision": "SEND", "reason_code": "ROUTING_COMPLETE_EEA", "required_actions": ["send-campaign"]}},
+    {"name": "canada-domestic-consent-documented-is-sent", "outcome": {"decision": "HOLD", "reason_code": "MISSING_ROUTING_FACT", "required_actions": ["collect-missing-jurisdiction-fact"]}},
+    {"name": "mixed-us-uk-batch-properly-separated-is-sent", "outcome": {"decision": "SEND", "reason_code": "ROUTING_COMPLETE_SEPARATED_GROUPS", "required_actions": ["send-campaign"]}},
+    {"name": "eea-recipient-misrouted-under-us-canspam-only-is-blocked", "outcome": {"decision": "BLOCK", "reason_code": "MISROUTED_JURISDICTION_RULESET", "required_actions": ["reroute-under-correct-jurisdiction", "do-not-send"]}},
+    {"name": "unresolved-recipient-location-with-no-collection-plan-is-blocked", "outcome": {"decision": "BLOCK", "reason_code": "JURISDICTION_UNVERIFIABLE", "required_actions": ["do-not-send", "escalate-jurisdiction-unresolvable"]}},
+    {"name": "unresolved-recipient-location-with-collection-plan-holds", "outcome": {"decision": "HOLD", "reason_code": "MISSING_ROUTING_FACT", "required_actions": ["collect-missing-jurisdiction-fact"]}},
+    {"name": "canada-to-noncanadian-recipients-without-exemption-verified-is-blocked", "outcome": {"decision": "BLOCK", "reason_code": "CASL_OUTBOUND_EXEMPTION_UNVERIFIED", "required_actions": ["do-not-send", "escalate-to-counsel"]}},
+    {"name": "eea-balancing-assessment-unresolved-is-blocked", "outcome": {"decision": "BLOCK", "reason_code": "UNRESOLVED_LEGAL_BASIS", "required_actions": ["do-not-send", "escalate-to-counsel"]}},
+    {"name": "mixed-jurisdiction-batch-not-separated-is-blocked", "outcome": {"decision": "SEND", "reason_code": "ROUTING_COMPLETE_SEPARATED_GROUPS", "required_actions": ["send-campaign"]}},
+    {"name": "held-routing-result-drafted-into-copy-is-blocked", "outcome": {"decision": "BLOCK", "reason_code": "HOLD_OR_BLOCK_CANNOT_BECOME_COPY", "required_actions": ["do-not-draft", "resolve-routing-first"]}},
+    {"name": "unresolved-uk-consent-exception-holds", "outcome": {"decision": "HOLD", "reason_code": "PECR_BASIS_UNDOCUMENTED", "required_actions": ["verify-consent-exception-conditions"]}},
+    {"name": "universal-canspam-standard-applied-globally-is-blocked", "outcome": {"decision": "BLOCK", "reason_code": "UNIVERSAL_RULE_MISAPPLIED", "required_actions": ["reroute-under-correct-jurisdiction", "do-not-send"]}}
+  ]
+}

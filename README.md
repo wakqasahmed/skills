@@ -79,6 +79,7 @@ skills.sh does not support repository-defined marketplace groups. Use this categ
 - [Decompose to Issues](skills/engineering/decompose-to-issues/)
 - [Define Done](skills/engineering/define-done/)
 - [HITL Blocker](skills/engineering/hitl-blocker/)
+- [Open Code Review Setup](skills/engineering/open-code-review-setup/)
 - [Release Gate](skills/engineering/release-gate/)
 - [Review Gate](skills/engineering/review-gate/)
 - [Subagent Pipeline](skills/engineering/subagent-pipeline/)

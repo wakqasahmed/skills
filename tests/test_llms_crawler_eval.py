@@ -7,7 +7,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EVAL_DIR = ROOT / "skills" / "agentic-commerce" / "llms-txt-and-crawler-access" / "eval"
+EVAL_DIR = ROOT / "eval" / "agentic-commerce" / "llms-txt-and-crawler-access"
+SKILL_DIR = ROOT / "skills" / "agentic-commerce" / "llms-txt-and-crawler-access"
 CASES = EVAL_DIR / "held-out-cases.json"
 CONTRACT = EVAL_DIR / "check-contract.py"
 VALIDATOR = EVAL_DIR / "validate-harness-results.py"
@@ -46,7 +47,7 @@ class LlmsCrawlerEvalTest(unittest.TestCase):
             workspace = Path(directory)
             eval_dir = workspace / "eval"
             eval_dir.mkdir()
-            (workspace / "SKILL.md").write_text((EVAL_DIR.parent / "SKILL.md").read_text())
+            (workspace / "SKILL.md").write_text((SKILL_DIR / "SKILL.md").read_text())
             cases = json.loads(CASES.read_text())
             cases["cases"][0]["expected_skill_usage"] = "invalid"
             (eval_dir / "held-out-cases.json").write_text(json.dumps(cases))

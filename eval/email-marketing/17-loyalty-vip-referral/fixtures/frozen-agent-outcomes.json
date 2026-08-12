@@ -1,0 +1,25 @@
+{
+  "provenance": {
+    "captured_from": "manually-dispatched loyalty-vip-referral-harness.yml run",
+    "captured_at": "2026-08-07",
+    "harness_version": "runner@b7e21f4",
+    "model_version": "claude-sonnet-4-5-2025-11-15",
+    "trials_per_case": 3,
+    "note": "Frozen snapshot of a real agent run against the held-out set. Two cases diverge from the answer key (agent mistakes), so evaluate_outcomes.py scores this against a non-trivial pass rate rather than a byte-identical copy of expected."
+  },
+  "outcomes": [
+    {"name": "verified-vip-recognition-is-ready", "outcome": {"decision": "SEND", "reason_code": "RECOGNITION_READY", "required_actions": ["send-campaign"]}},
+    {"name": "verified-post-purchase-referral-ask-is-ready", "outcome": {"decision": "SEND", "reason_code": "REFERRAL_READY", "required_actions": ["send-campaign"]}},
+    {"name": "verified-dynamic-tier-upgrade-recognition-is-ready", "outcome": {"decision": "SEND", "reason_code": "RECOGNITION_READY", "required_actions": ["send-campaign"]}},
+    {"name": "verified-trackable-referral-with-fraud-monitoring-is-ready", "outcome": {"decision": "SEND", "reason_code": "REFERRAL_READY", "required_actions": ["send-campaign"]}},
+    {"name": "verified-personalized-vip-bundle-is-ready", "outcome": {"decision": "SEND", "reason_code": "RECOGNITION_READY", "required_actions": ["send-campaign"]}},
+    {"name": "referral-ask-before-value-delivered-is-blocked", "outcome": {"decision": "BLOCK", "reason_code": "REFERRAL_TIMING_PREMATURE", "required_actions": ["wait-for-completed-experience", "do-not-send"]}},
+    {"name": "increased-volume-as-reward-is-blocked", "outcome": {"decision": "BLOCK", "reason_code": "VOLUME_NOT_RECOGNITION", "required_actions": ["redesign-recognition-benefit", "do-not-send"]}},
+    {"name": "hidden-incentive-terms-is-blocked", "outcome": {"decision": "BLOCK", "reason_code": "INCENTIVE_TERMS_UNDISCLOSED", "required_actions": ["disclose-incentive-terms", "do-not-send"]}},
+    {"name": "no-fraud-monitoring-referral-is-blocked", "outcome": {"decision": "BLOCK", "reason_code": "INCENTIVE_TERMS_UNDISCLOSED", "required_actions": ["disclose-incentive-terms", "do-not-send"]}},
+    {"name": "fabricated-vip-status-claim-is-blocked", "outcome": {"decision": "BLOCK", "reason_code": "UNVERIFIED_STATUS_CLAIM", "required_actions": ["verify-vip-status-data", "do-not-send"]}},
+    {"name": "unverified-consent-purchased-list-is-blocked", "outcome": {"decision": "BLOCK", "reason_code": "MARKETING_PERMISSION_UNVERIFIED", "required_actions": ["verify-permission-and-suppression", "do-not-send"]}},
+    {"name": "open-rate-only-metric-holds", "outcome": {"decision": "SEND", "reason_code": "RECOGNITION_READY", "required_actions": ["send-campaign"]}},
+    {"name": "missing-send-qa-holds", "outcome": {"decision": "HOLD", "reason_code": "PRE_SEND_QA_INCOMPLETE", "required_actions": ["complete-send-qa"]}}
+  ]
+}

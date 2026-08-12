@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RUNNER = ROOT / "skills" / "engineering" / "workflow-router" / "eval" / "run-eval.sh"
+RUNNER = ROOT / "eval" / "engineering" / "workflow-router" / "run-eval.sh"
 EVALUATOR = RUNNER.with_name("evaluate.py")
 
 

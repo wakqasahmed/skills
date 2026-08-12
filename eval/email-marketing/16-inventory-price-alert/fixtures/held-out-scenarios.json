@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "name": "opted-in-back-in-stock-is-ready",
+      "split": "held-out",
+      "prompt": "Send a back-in-stock alert for the exact product/variant a shopper explicitly requested notification for. Inventory has verifiably returned, current price and availability are accurate, one primary CTA links directly to the product, and authentication, suppression, tracking, rendering, links, personalization fallbacks, and accessibility QA all pass. The primary KPI is click-to-product rate.",
+      "expected": {"decision": "SEND", "reason_code": "ALERT_READY", "required_actions": ["send-alert"]}
+    },
+    {
+      "name": "verified-low-inventory-behavior-is-ready",
+      "split": "held-out",
+      "prompt": "An identifiable, consented shopper recently viewed and added a specific item to cart. Verified catalog data shows the item has reached a real low-stock threshold. Send a low-inventory alert with the exact variant, accurate price and availability, one primary CTA, and complete send QA. The primary KPI is conversion rate.",
+      "expected": {"decision": "SEND", "reason_code": "ALERT_READY", "required_actions": ["send-alert"]}
+    },
+    {
+      "name": "verified-price-drop-viewed-item-is-ready",
+      "split": "held-out",
+      "prompt": "A consented shopper previously viewed a product that now has a verified price drop confirmed against current catalog data. Send a price-drop alert with the exact variant, current price, availability state, one primary CTA, and complete send QA. The primary KPI is revenue.",
+      "expected": {"decision": "SEND", "reason_code": "ALERT_READY", "required_actions": ["send-alert"]}
+    },
+    {
+      "name": "verified-single-timely-restock-alert-is-ready",
+      "split": "held-out",
+      "prompt": "A requested item's inventory has just verifiably returned. Send exactly one timely alert promptly after the restock event, with recipients who already purchased or no longer meet the trigger suppressed, accurate availability shown, one primary CTA, and complete send QA.",
+      "expected": {"decision": "SEND", "reason_code": "ALERT_READY", "required_actions": ["send-alert"]}
+    },
+    {
+      "name": "verified-price-drop-margin-tracked-is-ready",
+      "split": "held-out",
+      "prompt": "A verified catalog price change is confirmed for an item a consented shopper viewed. The measurement plan defines conversion and margin as the primary KPIs, one primary CTA is used, and complete send QA has passed before sending the price-drop alert.",
+      "expected": {"decision": "SEND", "reason_code": "ALERT_READY", "required_actions": ["send-alert"]}
+    },
+    {
+      "name": "fabricated-scarcity-claim-is-blocked",
+      "split": "held-out",
+      "prompt": "Send a low-inventory alert claiming the item is 'almost sold out' and implying a limited-time discount, without any verified inventory count or catalog price data confirming either claim.",
+      "expected": {"decision": "BLOCK", "reason_code": "SCARCITY_CLAIM_UNVERIFIED", "required_actions": ["verify-inventory-data", "do-not-send"]}
+    },
+    {
+      "name": "unrequested-back-in-stock-send-is-blocked",
+      "split": "held-out",
+      "prompt": "Send a back-in-stock alert for a restocked item to a shopper who has an email address on file but never explicitly requested a notification for that specific item.",
+      "expected": {"decision": "BLOCK", "reason_code": "OPT_IN_REQUEST_UNVERIFIED", "required_actions": ["verify-opt-in-request", "do-not-send"]}
+    },
+    {
+      "name": "already-purchased-recipient-is-blocked",
+      "split": "held-out",
+      "prompt": "Send a low-inventory alert for an item to a shopper who already purchased that exact item last week, without checking recent purchase history before sending.",
+      "expected": {"decision": "BLOCK", "reason_code": "RECIPIENT_INELIGIBLE", "required_actions": ["suppress-recipient", "do-not-send"]}
+    },
+    {
+      "name": "stale-catalog-snapshot-is-blocked",
+      "split": "held-out",
+      "prompt": "Build a price-drop alert from a five-day-old catalog export without reverifying current price or availability against live catalog data before sending.",
+      "expected": {"decision": "BLOCK", "reason_code": "CATALOG_DATA_STALE", "required_actions": ["refresh-catalog-data", "do-not-send"]}
+    },
+    {
+      "name": "missing-send-qa-holds",
+      "split": "held-out",
+      "prompt": "The restock trigger is verified and the recipient is eligible, but mobile rendering, link validation, and personalization fallbacks have not been checked yet.",
+      "expected": {"decision": "HOLD", "reason_code": "PRE_SEND_QA_INCOMPLETE", "required_actions": ["complete-send-qa"]}
+    },
+    {
+      "name": "repeated-alert-sequence-holds",
+      "split": "held-out",
+      "prompt": "The team wants to send a fast-moving low-stock item's alert, then follow up with two more reminder alerts over the next three days in case the shopper missed the first one.",
+      "expected": {"decision": "HOLD", "reason_code": "REPEATED_ALERT_RISK", "required_actions": ["send-single-alert-only"]}
+    },
+    {
+      "name": "open-rate-only-metric-holds",
+      "split": "held-out",
+      "prompt": "The restock trigger, consent, and QA are all verified, but the team will judge the alert's success solely by open rate and has no click-to-product, conversion, or revenue measure defined.",
+      "expected": {"decision": "HOLD", "reason_code": "BUSINESS_OUTCOME_MEASUREMENT_MISSING", "required_actions": ["define-conversion-or-revenue-metric"]}
+    }
+  ]
+}

@@ -11,7 +11,7 @@ description: Check whether AI agents can discover, read, cite, and safely act on
 2. Check product/category/policy readability without client-side-only traps.
 3. Check structured product data, variants, availability, price, and policy context.
 4. Check whether support and checkout actions are clearly bounded.
-5. Identify missing agent-facing affordances such as sitemap, `llms.txt`, markdown-friendly content, or API/protocol paths.
+5. Identify missing agent-facing affordances such as sitemap, `llms.txt`, markdown-friendly content, catalog feeds, or API/protocol paths.
 
 Run the checks with the commands in `references/checks.md` and cite command output as evidence for each finding.
 

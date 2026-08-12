@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - run: python3 skills/agentic-commerce/skills-marketplace-readiness/eval/run.py
+      - run: python3 eval/agentic-commerce/skills-marketplace-readiness/run.py
       - name: Run approved isolated marketplace readiness evaluator
         env:
           SKILLS_MARKETPLACE_READINESS_EVAL_IMAGE: ${{ vars.SKILLS_MARKETPLACE_READINESS_EVAL_IMAGE }}
@@ -31,12 +31,12 @@ jobs:
         run: |
           test -n "$SKILLS_MARKETPLACE_READINESS_EVAL_IMAGE"
           test -n "$SKILLS_MARKETPLACE_READINESS_EVAL_MODEL"
-          python3 skills/agentic-commerce/skills-marketplace-readiness/eval/run_harness.py \
+          python3 eval/agentic-commerce/skills-marketplace-readiness/run_harness.py \
             --image "$SKILLS_MARKETPLACE_READINESS_EVAL_IMAGE" \
             --model "$SKILLS_MARKETPLACE_READINESS_EVAL_MODEL" \
             --trials 5 \
             --output skills-marketplace-readiness-results.json
-          python3 skills/agentic-commerce/skills-marketplace-readiness/eval/validate-harness-results.py \
+          python3 eval/agentic-commerce/skills-marketplace-readiness/validate-harness-results.py \
             --results skills-marketplace-readiness-results.json
       - uses: actions/upload-artifact@v4
         if: always()

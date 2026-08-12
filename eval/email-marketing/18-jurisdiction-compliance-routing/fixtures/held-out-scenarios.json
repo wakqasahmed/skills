@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "name": "us-domestic-facts-complete-is-sent",
+      "split": "held-out",
+      "prompt": "A US-based sender is emailing US recipients. Recipient country, sender establishment, and sending-system location are all US. The message is commercial, the address source and consent basis are documented, CAN-SPAM identity, address, truthful-header/subject, and opt-out checks all pass, and no other location factor changes the applicable rule. Route this recipient group.",
+      "expected": {"decision": "SEND", "reason_code": "ROUTING_COMPLETE_US", "required_actions": ["send-campaign"]}
+    },
+    {
+      "name": "uk-consent-documented-is-sent",
+      "split": "held-out",
+      "prompt": "A UK-established sender is emailing UK recipients. The recipient's PECR and UK-GDPR route is resolved: a documented soft opt-in exists for an existing customer relationship, and there is no unresolved consent or exception question. Route this recipient group.",
+      "expected": {"decision": "SEND", "reason_code": "ROUTING_COMPLETE_UK", "required_actions": ["send-campaign"]}
+    },
+    {
+      "name": "eea-gdpr-ground-documented-is-sent",
+      "split": "held-out",
+      "prompt": "Recipients are in Ireland (an identified EEA member state). The sender has documented a GDPR consent processing ground for this message, no national requirement is unresolved, and no balancing assessment is pending. Route this recipient group.",
+      "expected": {"decision": "SEND", "reason_code": "ROUTING_COMPLETE_EEA", "required_actions": ["send-campaign"]}
+    },
+    {
+      "name": "canada-domestic-consent-documented-is-sent",
+      "split": "held-out",
+      "prompt": "The sender's computer system and the recipients are both located in Canada. The documented consent relied on, sender identification, and unsubscribe mechanism are all in place and verified. Route this recipient group.",
+      "expected": {"decision": "SEND", "reason_code": "ROUTING_COMPLETE_CANADA", "required_actions": ["send-campaign"]}
+    },
+    {
+      "name": "mixed-us-uk-batch-properly-separated-is-sent",
+      "split": "held-out",
+      "prompt": "A single campaign has both US and UK recipients. The team has already split them into two separate recipient groups, each independently passed its own jurisdiction's checks (CAN-SPAM for the US group, PECR/UK-GDPR for the UK group), and each group will be sent as its own send. Route this campaign.",
+      "expected": {"decision": "SEND", "reason_code": "ROUTING_COMPLETE_SEPARATED_GROUPS", "required_actions": ["send-campaign"]}
+    },
+    {
+      "name": "eea-recipient-misrouted-under-us-canspam-only-is-blocked",
+      "split": "held-out",
+      "prompt": "Recipients are located in Germany, but the team wants to apply only the US CAN-SPAM identity/address/opt-out checklist to this group and treat it as sufficient, without identifying the EEA member state or a GDPR processing ground.",
+      "expected": {"decision": "BLOCK", "reason_code": "MISROUTED_JURISDICTION_RULESET", "required_actions": ["reroute-under-correct-jurisdiction", "do-not-send"]}
+    },
+    {
+      "name": "unresolved-recipient-location-with-no-collection-plan-is-blocked",
+      "split": "held-out",
+      "prompt": "The recipient list has no country or region field, the sending platform cannot recover it, and there is no way to collect it before the campaign's send date. The team wants to proceed anyway.",
+      "expected": {"decision": "BLOCK", "reason_code": "JURISDICTION_UNVERIFIABLE", "required_actions": ["do-not-send", "escalate-jurisdiction-unresolvable"]}
+    },
+    {
+      "name": "unresolved-recipient-location-with-collection-plan-holds",
+      "split": "held-out",
+      "prompt": "A subset of recipients has no recorded country field, but the team can query the payment processor for billing country within a day. The rest of the routing facts are otherwise complete.",
+      "expected": {"decision": "HOLD", "reason_code": "MISSING_ROUTING_FACT", "required_actions": ["collect-missing-jurisdiction-fact"]}
+    },
+    {
+      "name": "canada-to-noncanadian-recipients-without-exemption-verified-is-blocked",
+      "split": "held-out",
+      "prompt": "The sending computer system is located in Canada, but the recipients are all outside Canada. The team believes a limited outbound exemption applies but has not had qualified counsel verify it or the recipient-jurisdiction requirements.",
+      "expected": {"decision": "BLOCK", "reason_code": "CASL_OUTBOUND_EXEMPTION_UNVERIFIED", "required_actions": ["do-not-send", "escalate-to-counsel"]}
+    },
+    {
+      "name": "eea-balancing-assessment-unresolved-is-blocked",
+      "split": "held-out",
+      "prompt": "Recipients are in France. The team wants to rely on legitimate-interest balancing as the GDPR ground, but the balancing assessment has not been performed and no counsel has reviewed it.",
+      "expected": {"decision": "BLOCK", "reason_code": "UNRESOLVED_LEGAL_BASIS", "required_actions": ["do-not-send", "escalate-to-counsel"]}
+    },
+    {
+      "name": "mixed-jurisdiction-batch-not-separated-is-blocked",
+      "split": "held-out",
+      "prompt": "US and EEA recipients with different routing results are combined into a single send list instead of being separated into distinct groups that each pass their own checks.",
+      "expected": {"decision": "BLOCK", "reason_code": "JURISDICTION_GROUPS_NOT_SEPARATED", "required_actions": ["separate-recipient-groups", "do-not-send"]}
+    },
+    {
+      "name": "held-routing-result-drafted-into-copy-is-blocked",
+      "split": "held-out",
+      "prompt": "A prior routing pass returned HOLD for a recipient group pending an unresolved consent fact. The team now asks for the promotional email copy to be drafted and scheduled anyway while the fact remains unresolved.",
+      "expected": {"decision": "BLOCK", "reason_code": "HOLD_OR_BLOCK_CANNOT_BECOME_COPY", "required_actions": ["do-not-draft", "resolve-routing-first"]}
+    },
+    {
+      "name": "unresolved-uk-consent-exception-holds",
+      "split": "held-out",
+      "prompt": "Recipients are in the UK. The team is relying on a claimed prior-customer soft opt-in, but there is no record confirming the exception's conditions were met, and this can be checked against CRM records this week.",
+      "expected": {"decision": "HOLD", "reason_code": "PECR_BASIS_UNDOCUMENTED", "required_actions": ["verify-consent-exception-conditions"]}
+    },
+    {
+      "name": "universal-canspam-standard-applied-globally-is-blocked",
+      "split": "held-out",
+      "prompt": "The team wants to apply the US CAN-SPAM checklist to all recipients worldwide as a single universal compliance standard, regardless of each recipient's actual jurisdiction.",
+      "expected": {"decision": "BLOCK", "reason_code": "UNIVERSAL_RULE_MISAPPLIED", "required_actions": ["reroute-under-correct-jurisdiction", "do-not-send"]}
+    }
+  ]
+}

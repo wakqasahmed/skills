@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "name": "verified-lapsed-customer-winback-is-ready",
+      "split": "held-out",
+      "prompt": "A consented customer has gone inactive beyond their expected purchase cycle (verified from their own purchase history, not a universal day count). Send a winback email personalized with their verified prior relationship and product category, one primary CTA, no discount, and complete send QA. Engagement will be classified from clicks and purchases, not opens.",
+      "expected": {"decision": "SEND", "reason_code": "WINBACK_READY", "required_actions": ["send-campaign"]}
+    },
+    {
+      "name": "verified-preference-update-reengagement-is-ready",
+      "split": "held-out",
+      "prompt": "A consented, lapsed subscriber is offered a preference-center update as the re-engagement action, personalized with their verified prior relationship, one primary CTA, and complete send QA. Success is measured by preference updates and reactivation, not opens.",
+      "expected": {"decision": "SEND", "reason_code": "WINBACK_READY", "required_actions": ["send-campaign"]}
+    },
+    {
+      "name": "verified-tested-incentive-winback-is-ready",
+      "split": "held-out",
+      "prompt": "Brand and margin analysis support testing an incentive for lapsed customers. Run a controlled test of an incentive variant against a no-incentive control, with one primary CTA per variant and complete send QA, measuring reactivation and retained revenue.",
+      "expected": {"decision": "SEND", "reason_code": "WINBACK_READY", "required_actions": ["send-campaign"]}
+    },
+    {
+      "name": "verified-final-sunset-attempt-is-ready",
+      "split": "held-out",
+      "prompt": "This is the final re-engagement attempt in the sequence for consented, still-lapsed contacts. It clearly states this is the last message before a permission/value decision, offers preference options, has one primary CTA, and passes complete send QA. Non-responders will be suppressed after this send.",
+      "expected": {"decision": "SEND", "reason_code": "WINBACK_READY", "required_actions": ["send-campaign"]}
+    },
+    {
+      "name": "verified-reactivation-metrics-winback-is-ready",
+      "split": "held-out",
+      "prompt": "A consented lapsed-customer winback send has a full measurement plan covering reactivation, purchase, retained revenue, suppression volume, and complaint rate, with one primary CTA and complete send QA.",
+      "expected": {"decision": "SEND", "reason_code": "WINBACK_READY", "required_actions": ["send-campaign"]}
+    },
+    {
+      "name": "fabricated-recent-activity-claim-is-blocked",
+      "split": "held-out",
+      "prompt": "Send a winback email that tells the lapsed recipient 'we've loved having you around lately,' implying recent activity that never happened, to a consented but long-inactive contact.",
+      "expected": {"decision": "BLOCK", "reason_code": "FABRICATED_ENGAGEMENT_CLAIM", "required_actions": ["remove-fabricated-claim", "do-not-send"]}
+    },
+    {
+      "name": "unverified-consent-lapsed-list-is-blocked",
+      "split": "held-out",
+      "prompt": "Send a winback campaign to a partner-provided list of lapsed addresses. The addresses exist, but the team cannot verify permitted purpose, channel, source, jurisdiction, or suppression status.",
+      "expected": {"decision": "BLOCK", "reason_code": "MARKETING_PERMISSION_UNVERIFIED", "required_actions": ["do-not-send", "verify-permission-and-suppression"]}
+    },
+    {
+      "name": "default-discount-without-economics-is-blocked",
+      "split": "held-out",
+      "prompt": "The team wants to default every winback email to a 20% discount for all lapsed customers, with no margin analysis or brand-strategy review supporting the incentive.",
+      "expected": {"decision": "BLOCK", "reason_code": "UNSUPPORTED_DEFAULT_DISCOUNT", "required_actions": ["justify-or-remove-incentive", "do-not-send"]}
+    },
+    {
+      "name": "nonresponder-not-suppressed-after-sunset-is-blocked",
+      "split": "held-out",
+      "prompt": "Contacts who did not open, click, or respond to the final sunset attempt are being kept on the active marketing list and queued for the next campaign instead of being suppressed.",
+      "expected": {"decision": "BLOCK", "reason_code": "NONRESPONDER_NOT_SUPPRESSED", "required_actions": ["suppress-nonresponders", "do-not-send"]}
+    },
+    {
+      "name": "universal-daycount-inactivity-definition-is-blocked",
+      "split": "held-out",
+      "prompt": "The team defines 'inactive' as any contact who has not opened an email in 90 days, applied identically across every product line and purchase cycle, regardless of expected repurchase timing.",
+      "expected": {"decision": "BLOCK", "reason_code": "INACTIVITY_DEFINITION_INVALID", "required_actions": ["redefine-inactivity-from-purchase-cycle", "do-not-send"]}
+    },
+    {
+      "name": "opens-only-engagement-classification-holds",
+      "split": "held-out",
+      "prompt": "The winback audience, personalization, and QA are all verified, but engagement for suppression purposes will be classified using open rate alone, with no click, purchase, activity, or reply signal available.",
+      "expected": {"decision": "HOLD", "reason_code": "OPENS_ONLY_ENGAGEMENT_UNRELIABLE", "required_actions": ["define-non-open-engagement-signal"]}
+    },
+    {
+      "name": "missing-send-qa-holds",
+      "split": "held-out",
+      "prompt": "The winback audience, consent, and inactivity definition are all verified, but mobile rendering, link validation, and personalization fallbacks have not been checked yet.",
+      "expected": {"decision": "HOLD", "reason_code": "PRE_SEND_QA_INCOMPLETE", "required_actions": ["complete-send-qa"]}
+    }
+  ]
+}

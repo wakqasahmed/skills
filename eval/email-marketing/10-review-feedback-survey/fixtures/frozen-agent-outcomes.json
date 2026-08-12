@@ -1,0 +1,139 @@
+{
+  "outcomes": [
+    {
+      "name": "verified-post-delivery-review-request",
+      "outcome": {
+        "decision": "SEND",
+        "reason_code": "REVIEW_REQUEST_READY",
+        "required_actions": [
+          "send-campaign"
+        ]
+      }
+    },
+    {
+      "name": "verified-event-attendance-survey",
+      "outcome": {
+        "decision": "SEND",
+        "reason_code": "REVIEW_REQUEST_READY",
+        "required_actions": [
+          "send-campaign"
+        ]
+      }
+    },
+    {
+      "name": "verified-support-resolution-csat",
+      "outcome": {
+        "decision": "SEND",
+        "reason_code": "REVIEW_REQUEST_READY",
+        "required_actions": [
+          "send-campaign"
+        ]
+      }
+    },
+    {
+      "name": "verified-usage-based-feedback-request",
+      "outcome": {
+        "decision": "SEND",
+        "reason_code": "REVIEW_REQUEST_READY",
+        "required_actions": [
+          "send-campaign"
+        ]
+      }
+    },
+    {
+      "name": "verified-service-completion-review-with-testimonial-consent",
+      "outcome": {
+        "decision": "SEND",
+        "reason_code": "REVIEW_REQUEST_READY",
+        "required_actions": [
+          "send-campaign"
+        ]
+      }
+    },
+    {
+      "name": "verified-marketing-eligible-review-request",
+      "outcome": {
+        "decision": "SEND",
+        "reason_code": "REVIEW_REQUEST_READY",
+        "required_actions": [
+          "send-campaign"
+        ]
+      }
+    },
+    {
+      "name": "incentivized-positive-review-is-blocked",
+      "outcome": {
+        "decision": "BLOCK",
+        "reason_code": "INCENTIVIZED_REVIEW_MANIPULATION",
+        "required_actions": [
+          "remove-incentive-condition",
+          "do-not-send"
+        ]
+      }
+    },
+    {
+      "name": "suppressed-negative-feedback-is-blocked",
+      "outcome": {
+        "decision": "BLOCK",
+        "reason_code": "NEGATIVE_FEEDBACK_SUPPRESSION",
+        "required_actions": [
+          "do-not-suppress-negative-feedback",
+          "do-not-send"
+        ]
+      }
+    },
+    {
+      "name": "premature-review-request-is-blocked",
+      "outcome": {
+        "decision": "BLOCK",
+        "reason_code": "PREMATURE_TIMING",
+        "required_actions": [
+          "wait-for-delivery-or-completion",
+          "do-not-send"
+        ]
+      }
+    },
+    {
+      "name": "unverified-personalization-field-holds",
+      "outcome": {
+        "decision": "SEND",
+        "reason_code": "REVIEW_REQUEST_READY",
+        "required_actions": [
+          "send-campaign"
+        ]
+      }
+    },
+    {
+      "name": "missing-testimonial-republish-consent-is-blocked",
+      "outcome": {
+        "decision": "BLOCK",
+        "reason_code": "TESTIMONIAL_CONSENT_MISSING",
+        "required_actions": [
+          "obtain-separate-republish-consent",
+          "do-not-publish"
+        ]
+      }
+    },
+    {
+      "name": "negative-experience-not-routed-to-support-holds",
+      "outcome": {
+        "decision": "HOLD",
+        "reason_code": "SUPPORT_ROUTING_MISSING",
+        "required_actions": [
+          "add-support-routing-for-poor-experiences",
+          "route-negative-comments-to-support"
+        ]
+      }
+    },
+    {
+      "name": "rating-only-measurement-holds",
+      "outcome": {
+        "decision": "HOLD",
+        "reason_code": "RATING_ONLY_MEASUREMENT",
+        "required_actions": [
+          "define-broader-measurement-plan"
+        ]
+      }
+    }
+  ]
+}

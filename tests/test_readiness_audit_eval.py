@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EVAL_DIR = ROOT / "skills" / "agentic-commerce" / "readiness-audit" / "eval"
+EVAL_DIR = ROOT / "eval" / "agentic-commerce" / "readiness-audit"
 CASES = EVAL_DIR / "held-out-cases.json"
 RUNNER = EVAL_DIR / "run.py"
 HARNESS = EVAL_DIR / "run_harness.py"

@@ -31,5 +31,20 @@ cp -R "$LARAVEL_SOURCE/skills/php" "$ROOT/skills/"
 mkdir -p "$ROOT/skills/email-marketing"
 cp -R "$EMAIL_MARKETING_SOURCE/skills/." "$ROOT/skills/email-marketing/"
 
+# Root-level eval/<category>/<skill> trees, synced alongside skills/ (kept out of
+# each skill's own folder so Paperclip's importer doesn't reject the skill for
+# containing executable scripts). This repo's pre-existing eval/run-trigger-evals.py,
+# eval/trigger-cases.json, eval/README.md are untouched — only the <category>/<skill>
+# subtrees below are replaced per sync.
+rm -rf "$ROOT/eval/ai-visibility" "$ROOT/eval/agentic-commerce" "$ROOT/eval/engineering" "$ROOT/eval/email-marketing"
+cp -R "$VISIBILITY_SOURCE/eval/ai-visibility" "$ROOT/eval/"
+cp -R "$COMMERCE_SOURCE/eval/agentic-commerce" "$ROOT/eval/"
+cp -R "$WORKFLOW_SOURCE/eval/engineering" "$ROOT/eval/"
+mkdir -p "$ROOT/eval/email-marketing"
+for skill_dir in "$EMAIL_MARKETING_SOURCE"/eval/*/; do
+  skill_name="$(basename "$skill_dir")"
+  cp -R "$skill_dir" "$ROOT/eval/email-marketing/$skill_name"
+done
+
 python3 "$ROOT/scripts/sync-plugin-manifest.py"
 python3 "$ROOT/scripts/validate-plugin.py"

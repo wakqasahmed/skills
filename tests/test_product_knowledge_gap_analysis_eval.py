@@ -10,7 +10,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EVAL_DIR = ROOT / "skills" / "agentic-commerce" / "product-knowledge-gap-analysis" / "eval"
+EVAL_DIR = ROOT / "eval" / "agentic-commerce" / "product-knowledge-gap-analysis"
 CASES = EVAL_DIR / "held-out-cases.json"
 RUNNER = EVAL_DIR / "run.py"
 VALIDATOR = EVAL_DIR / "validate-harness-results.py"

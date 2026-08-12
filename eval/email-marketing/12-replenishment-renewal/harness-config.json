@@ -1,0 +1,8 @@
+{
+  "runner": "eval/12-replenishment-renewal/harness_runner.py",
+  "runner_sha256": "39f9b4e59da0246b978306bdb7e6a5848e61edf18a683eea5ec1e4e699db7537",
+  "expected_metadata": {
+    "model_version": "replenishment-renewal-agent-v1",
+    "harness_version": "replenishment-renewal-runner-v1"
+  }
+}

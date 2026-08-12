@@ -1,0 +1,8 @@
+{
+  "runner": "eval/10-review-feedback-survey/harness_runner.py",
+  "runner_sha256": "437e0a9060a2518d07a6a390f8911d3a8429636060872db8473a3d1f5993189b",
+  "expected_metadata": {
+    "model_version": "review-feedback-survey-agent-v1",
+    "harness_version": "review-feedback-survey-runner-v1"
+  }
+}

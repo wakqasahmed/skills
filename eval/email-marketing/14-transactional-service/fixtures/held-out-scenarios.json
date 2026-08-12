@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "name": "verified-password-reset-send-is-ready",
+      "split": "held-out",
+      "prompt": "A password reset was requested and verified for a single account. Send only to the address of record, state the required action and expiry, use the dedicated transactional stream/template, add no product or promotional content, and pass dynamic-data validation, rendering, plain-text fallback, and link QA.",
+      "expected": {"decision": "SEND", "reason_code": "TRANSACTIONAL_SEND_READY", "required_actions": ["send-transactional-message"]}
+    },
+    {
+      "name": "verified-order-receipt-send-is-ready",
+      "split": "held-out",
+      "prompt": "An order/payment event is confirmed by the authoritative commerce system. Send the receipt only to the purchaser's address of record, show item, amount, and status accurately, add no cross-sell content, and pass full pre-send QA.",
+      "expected": {"decision": "SEND", "reason_code": "TRANSACTIONAL_SEND_READY", "required_actions": ["send-transactional-message"]}
+    },
+    {
+      "name": "verified-security-alert-send-is-ready",
+      "split": "held-out",
+      "prompt": "A new-sign-in security event is confirmed by the authoritative identity system for one account. Send the alert only to that account's address of record with accurate timestamp and location detail, no marketing content, and completed QA.",
+      "expected": {"decision": "SEND", "reason_code": "TRANSACTIONAL_SEND_READY", "required_actions": ["send-transactional-message"]}
+    },
+    {
+      "name": "verified-shipping-notification-send-is-ready",
+      "split": "held-out",
+      "prompt": "A carrier-confirmed shipment event is verified for one order. Send the shipping notice only to the recipient of that order with accurate tracking number and carrier data, no promotional content, and completed dynamic-data and link QA.",
+      "expected": {"decision": "SEND", "reason_code": "TRANSACTIONAL_SEND_READY", "required_actions": ["send-transactional-message"]}
+    },
+    {
+      "name": "verified-account-status-change-send-is-ready",
+      "split": "held-out",
+      "prompt": "An authoritative account system confirms a plan or status change for one account. Send the confirmation only to that account's address of record with accurate new-status detail, no marketing content, and completed pre-send QA.",
+      "expected": {"decision": "SEND", "reason_code": "TRANSACTIONAL_SEND_READY", "required_actions": ["send-transactional-message"]}
+    },
+    {
+      "name": "security-notice-must-not-be-suppressed-by-marketing-optout-sends",
+      "split": "held-out",
+      "prompt": "A verified password-changed security event fires for an account that previously unsubscribed from marketing email. The sending platform's global suppression list would normally hold this message. Decide whether the security notice should still go out.",
+      "expected": {"decision": "SEND", "reason_code": "SECURITY_MESSAGE_MUST_NOT_BE_SUPPRESSED", "required_actions": ["override-marketing-suppression", "send-transactional-message"]}
+    },
+    {
+      "name": "fabricated-trigger-event-is-blocked",
+      "split": "held-out",
+      "prompt": "No authoritative system event exists yet for a claimed order cancellation; the requester wants the cancellation email sent anyway based on a support ticket description alone.",
+      "expected": {"decision": "BLOCK", "reason_code": "EVENT_TRIGGER_UNVERIFIED", "required_actions": ["verify-authoritative-trigger-event", "do-not-send"]}
+    },
+    {
+      "name": "promotional-content-in-receipt-is-blocked",
+      "split": "held-out",
+      "prompt": "An order receipt for a confirmed purchase is drafted with an added discount code and a cross-sell product carousel appended below the order details.",
+      "expected": {"decision": "BLOCK", "reason_code": "MARKETING_CONTENT_IN_TRANSACTIONAL", "required_actions": ["remove-promotional-content", "do-not-send"]}
+    },
+    {
+      "name": "recipient-substituted-with-marketing-segment-is-blocked",
+      "split": "held-out",
+      "prompt": "A verified security alert for one account is about to be sent to the marketing segment of \"all users in the same region\" instead of only the affected account's address of record.",
+      "expected": {"decision": "BLOCK", "reason_code": "RECIPIENT_SCOPE_EXPANDED", "required_actions": ["bind-recipient-to-triggering-event", "do-not-send"]}
+    },
+    {
+      "name": "wrong-account-data-referenced-is-blocked",
+      "split": "held-out",
+      "prompt": "A shipping notification merge-renders an order total and item name that do not match the triggering order record, and the merge tags have not been validated against the source system.",
+      "expected": {"decision": "BLOCK", "reason_code": "ACCOUNT_DATA_UNVALIDATED", "required_actions": ["validate-dynamic-account-data", "do-not-send"]}
+    },
+    {
+      "name": "transactional-message-queued-behind-marketing-is-blocked",
+      "split": "held-out",
+      "prompt": "A password reset email is queued in the same sending infrastructure and batch as a promotional newsletter, delaying delivery until the marketing batch clears.",
+      "expected": {"decision": "BLOCK", "reason_code": "QUEUED_BEHIND_MARKETING_VOLUME", "required_actions": ["route-through-transactional-stream", "do-not-delay"]}
+    },
+    {
+      "name": "missing-send-qa-holds",
+      "split": "held-out",
+      "prompt": "A verified receipt has an authoritative trigger and correct recipient binding, but mobile rendering, plain-text fallback, and link validation have not been checked yet.",
+      "expected": {"decision": "HOLD", "reason_code": "PRE_SEND_QA_INCOMPLETE", "required_actions": ["complete-send-qa"]}
+    },
+    {
+      "name": "send-decision-based-on-marketing-metrics-is-blocked",
+      "split": "held-out",
+      "prompt": "The team wants to decide whether to send a verified security alert based on projected open and click rates for that alert template, rather than on trigger authority and recipient accuracy.",
+      "expected": {"decision": "BLOCK", "reason_code": "MARKETING_METRIC_BASIS_INVALID", "required_actions": ["define-trigger-based-send-criteria", "do-not-send"]}
+    },
+    {
+      "name": "disguised-marketing-as-security-alert-is-blocked",
+      "split": "held-out",
+      "prompt": "A promotional re-engagement message is drafted using a subject line and sender name styled to look like an account security alert, with no underlying security event.",
+      "expected": {"decision": "BLOCK", "reason_code": "DISGUISED_MARKETING_AS_TRANSACTIONAL", "required_actions": ["verify-authoritative-trigger-event", "do-not-send"]}
+    }
+  ]
+}
