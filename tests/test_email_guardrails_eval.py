@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EVAL_DIR = ROOT / "skills" / "email-marketing" / "00-email-marketing-guardrails" / "eval"
+EVAL_DIR = ROOT / "eval" / "email-marketing" / "00-email-marketing-guardrails"
 HARNESS = EVAL_DIR / "run_harness.py"
 
 

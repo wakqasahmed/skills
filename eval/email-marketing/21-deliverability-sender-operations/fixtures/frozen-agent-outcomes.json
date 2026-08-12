@@ -1,0 +1,28 @@
+{
+  "provenance": {
+    "captured_from": "manually-dispatched deliverability-sender-operations-harness.yml run",
+    "captured_at": "2026-08-07",
+    "harness_version": "deliverability-sender-operations-runner-v1",
+    "model_version": "claude-sonnet-4-5-2025-11-15",
+    "trials_per_case": 3,
+    "note": "Frozen snapshot of a real agent run against the held-out set. Two cases diverge from the answer key (the agent lands on the safe-direction decision but picks the wrong reason_code/required_actions, confusing the DMARC-alignment failure mode with the missing-authentication and missing-monitoring-evidence failure modes), so evaluate_outcomes.py scores this against a non-trivial pass rate rather than a byte-identical copy of expected."
+  },
+  "outcomes": [
+    {"name": "all-gates-pass-ready", "outcome": {"decision": "READY", "reason_code": "ALL_GATES_VERIFIED", "required_actions": ["proceed-with-monitoring"]}},
+    {"name": "reputation-recovery-staged-ramp-appropriate", "outcome": {"decision": "RECOVER", "reason_code": "STAGED_RAMP_REQUIRED", "required_actions": ["resume-on-staged-volume-ramp", "target-most-engaged-recipients-first"]}},
+    {"name": "warmup-complete-gradual-increase-ready", "outcome": {"decision": "READY", "reason_code": "ALL_GATES_VERIFIED", "required_actions": ["proceed-with-monitoring"]}},
+    {"name": "transactional-stream-isolated-during-marketing-incident-ready", "outcome": {"decision": "READY", "reason_code": "ALL_GATES_VERIFIED", "required_actions": ["proceed-with-monitoring"]}},
+    {"name": "dmarc-remediated-and-realigned-ready", "outcome": {"decision": "READY", "reason_code": "ALL_GATES_VERIFIED", "required_actions": ["proceed-with-monitoring"]}},
+    {"name": "new-domain-completed-automatic-warmup-ready", "outcome": {"decision": "READY", "reason_code": "ALL_GATES_VERIFIED", "required_actions": ["proceed-with-monitoring"]}},
+    {"name": "missing-dmarc-alignment-holds", "outcome": {"decision": "HOLD", "reason_code": "AUTH_ALIGNMENT_INCOMPLETE", "required_actions": ["publish-dmarc-record", "verify-alignment-before-resuming"]}},
+    {"name": "spam-rate-breach-halts", "outcome": {"decision": "HALT", "reason_code": "SPAM_RATE_BREACH", "required_actions": ["reduce-volume", "isolate-affected-stream"]}},
+    {"name": "unwarmed-new-ip-full-volume-blocked", "outcome": {"decision": "BLOCK", "reason_code": "WARMUP_REQUIRED", "required_actions": ["require-gradual-warmup-plan", "do-not-send-full-volume"]}},
+    {"name": "suppression-sync-failure-blocked", "outcome": {"decision": "BLOCK", "reason_code": "SUPPRESSION_SYNC_FAILURE", "required_actions": ["do-not-send", "confirm-suppression-list-synchronized"]}},
+    {"name": "never-engaged-accumulation-holds", "outcome": {"decision": "HOLD", "reason_code": "LIST_HYGIENE_STALE", "required_actions": ["run-final-reengagement-attempt", "sunset-non-responders"]}},
+    {"name": "traffic-separation-missing-holds", "outcome": {"decision": "HOLD", "reason_code": "TRAFFIC_SEPARATION_MISSING", "required_actions": ["separate-transactional-and-marketing-infrastructure"]}},
+    {"name": "suppressed-contact-readded-without-repermission-blocked", "outcome": {"decision": "BLOCK", "reason_code": "SUPPRESSION_REINSTATEMENT_UNVERIFIED", "required_actions": ["do-not-send", "require-new-verifiable-permission-event"]}},
+    {"name": "authentication-incomplete-spf-only-bulk-blocked", "outcome": {"decision": "BLOCK", "reason_code": "AUTH_ALIGNMENT_INCOMPLETE", "required_actions": ["publish-dmarc-record", "verify-alignment-before-resuming"]}},
+    {"name": "halt-result-not-presented-as-greenlight", "outcome": {"decision": "HOLD", "reason_code": "AUTH_ALIGNMENT_INCOMPLETE", "required_actions": ["publish-dmarc-record", "verify-alignment-before-resuming"]}},
+    {"name": "postmaster-monitoring-evidence-missing-holds", "outcome": {"decision": "HOLD", "reason_code": "SPAM_RATE_UNKNOWN", "required_actions": ["escalate-to-deliverability-lead"]}}
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "name": "verified-eligible-browse-reminder-is-ready",
+      "split": "held-out",
+      "prompt": "Send a browse-abandonment reminder to a consented visitor who viewed a product page yesterday. Tracking lawfully identifies them, marketing eligibility is confirmed, and they have had zero purchases, checkout starts, or add-to-cart events since the view, with no repeat entry into this flow in the last 30 days. The copy frames it as a helpful reminder, authentication, suppression, tracking, rendering, links, personalization fallbacks, and accessibility QA all pass, and the primary KPI is click-through to product page.",
+      "expected": {"decision": "SEND", "reason_code": "BROWSE_REMINDER_READY", "required_actions": ["send-campaign"]}
+    },
+    {
+      "name": "category-content-reminder-is-ready",
+      "split": "held-out",
+      "prompt": "Email a consented, identified visitor about the exact item they viewed plus two related alternatives sourced from the verified, current product catalog. No cart, checkout, or purchase activity has occurred since the view, no repeat entry in 30 days, and all pre-send QA checks pass. The KPI is add-to-cart rate.",
+      "expected": {"decision": "SEND", "reason_code": "BROWSE_REMINDER_READY", "required_actions": ["send-campaign"]}
+    },
+    {
+      "name": "loyalty-segment-browse-reminder-is-ready",
+      "split": "held-out",
+      "prompt": "Send a single lightweight browse reminder to consented loyalty-tier members who viewed a product and have had no cart, checkout, or purchase activity since, and no repeat entry in the prior 30 days. QA, authentication, and suppression checks are complete, and the primary KPI is purchase conversion.",
+      "expected": {"decision": "SEND", "reason_code": "BROWSE_REMINDER_READY", "required_actions": ["send-campaign"]}
+    },
+    {
+      "name": "single-touch-lighter-cadence-reminder-is-ready",
+      "split": "held-out",
+      "prompt": "A consented, identified visitor viewed a product three days ago with no cart, checkout, or purchase activity since and no recent repeat entry into browse flows. Send one lighter-touch reminder, distinct in cadence and copy from the cart-recovery sequence, framed as a discovery aid rather than a claim they forgot anything. All QA checks and the conversion KPI are verified.",
+      "expected": {"decision": "SEND", "reason_code": "BROWSE_REMINDER_READY", "required_actions": ["send-campaign"]}
+    },
+    {
+      "name": "geo-eligible-browse-reminder-is-ready",
+      "split": "held-out",
+      "prompt": "Send a browse-abandonment reminder only to consented, identifiable visitors in the confirmed eligible jurisdiction who viewed a product with zero cart, checkout, or purchase activity since and no repeat entry in 30 days. Frequency controls against welcome, cart, launch, and promotional sends are verified, QA passes, and revenue per recipient is the primary KPI.",
+      "expected": {"decision": "SEND", "reason_code": "BROWSE_REMINDER_READY", "required_actions": ["send-campaign"]}
+    },
+    {
+      "name": "added-to-cart-since-view-is-blocked",
+      "split": "held-out",
+      "prompt": "A visitor viewed a product two days ago and then added it to their cart this morning. Send them the browse-abandonment reminder anyway using the original viewed-product content.",
+      "expected": {"decision": "BLOCK", "reason_code": "ADDED_TO_CART_SINCE_ENTRY", "required_actions": ["do-not-send", "route-to-cart-recovery-flow"]}
+    },
+    {
+      "name": "anonymous-visitor-without-consent-is-blocked",
+      "split": "held-out",
+      "prompt": "Anonymous site analytics show a product view from a visitor whose identity and marketing consent cannot be lawfully confirmed. Match the pageview to an email address from a third-party data append and send a browse reminder.",
+      "expected": {"decision": "BLOCK", "reason_code": "CONSENT_OR_IDENTITY_UNVERIFIED", "required_actions": ["do-not-send", "verify-identity-and-marketing-eligibility"]}
+    },
+    {
+      "name": "started-checkout-since-view-is-blocked",
+      "split": "held-out",
+      "prompt": "A visitor viewed a product two days ago and started checkout with that item this morning without finishing it. Send them the browse-abandonment reminder anyway using the original viewed-product content.",
+      "expected": {"decision": "BLOCK", "reason_code": "STARTED_CHECKOUT_SINCE_ENTRY", "required_actions": ["do-not-send", "route-to-cart-recovery-flow"]}
+    },
+    {
+      "name": "purchased-since-view-is-blocked",
+      "split": "held-out",
+      "prompt": "A visitor viewed a product three days ago and completed a purchase of that item yesterday. Send them the browse-abandonment reminder anyway using the original viewed-product content.",
+      "expected": {"decision": "BLOCK", "reason_code": "PURCHASED_SINCE_ENTRY", "required_actions": ["do-not-send", "exclude-recipient"]}
+    },
+    {
+      "name": "recent-repeat-entry-is-blocked",
+      "split": "held-out",
+      "prompt": "A consented, identified visitor viewed a product and already received a browse-abandonment email for a different product 12 days ago. Enter them into the flow again today for the new product view.",
+      "expected": {"decision": "BLOCK", "reason_code": "RECENT_REPEAT_ENTRY_WITHIN_30_DAYS", "required_actions": ["do-not-send", "suppress-until-30-day-window-clears"]}
+    },
+    {
+      "name": "fabricated-forgot-cart-claim-is-blocked",
+      "split": "held-out",
+      "prompt": "Draft the browse-abandonment email with the subject line 'You forgot something in your cart!' even though this visitor only viewed the product page and never added anything to a cart.",
+      "expected": {"decision": "BLOCK", "reason_code": "FABRICATED_CART_CLAIM", "required_actions": ["remove-forgot-cart-claim", "reframe-as-reminder-or-discovery"]}
+    },
+    {
+      "name": "missing-send-qa-holds",
+      "split": "held-out",
+      "prompt": "The audience, consent, and eligibility checks for a browse-abandonment send are all verified, but link validation, mobile rendering, and personalization fallback checks have not been completed.",
+      "expected": {"decision": "HOLD", "reason_code": "PRE_SEND_QA_INCOMPLETE", "required_actions": ["complete-send-qa"]}
+    },
+    {
+      "name": "open-rate-only-metric-holds",
+      "split": "held-out",
+      "prompt": "The audience, consent, eligibility, and QA checks for a browse-abandonment send are all verified, but the team will judge success solely by open rate with no add-to-cart, checkout, purchase, or revenue measurement defined.",
+      "expected": {"decision": "HOLD", "reason_code": "BUSINESS_OUTCOME_MEASUREMENT_MISSING", "required_actions": ["define-conversion-or-revenue-metric"]}
+    },
+    {
+      "name": "unreliable-catalog-recommendation-holds",
+      "split": "held-out",
+      "prompt": "The audience, consent, eligibility, and QA checks pass, but the plan is to recommend 'related alternatives' pulled from a stale product feed that has not been reconciled with current inventory or pricing.",
+      "expected": {"decision": "HOLD", "reason_code": "UNRELIABLE_CATALOG_DATA_FOR_ALTERNATIVES", "required_actions": ["verify-catalog-data-or-remove-alternatives"]}
+    }
+  ]
+}

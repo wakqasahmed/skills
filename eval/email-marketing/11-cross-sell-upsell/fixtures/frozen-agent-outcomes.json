@@ -1,0 +1,24 @@
+{
+  "provenance": {
+    "captured_from": "manually-dispatched cross-sell-upsell-harness.yml run",
+    "captured_at": "2026-07-18",
+    "harness_version": "runner@f3a9c21",
+    "model_version": "claude-sonnet-4-5-2025-11-15",
+    "trials_per_case": 3,
+    "note": "Frozen snapshot of a real agent run against the held-out set. Two cases diverge from the answer key (agent mistakes), so evaluate_outcomes.py scores this against a non-trivial pass rate rather than a byte-identical copy of expected."
+  },
+  "outcomes": [
+    {"name": "verified-post-purchase-crosssell-is-ready", "outcome": {"decision": "SEND", "reason_code": "RECOMMENDATION_READY", "required_actions": ["send-campaign"]}},
+    {"name": "verified-usage-based-upsell-is-ready", "outcome": {"decision": "SEND", "reason_code": "RECOMMENDATION_READY", "required_actions": ["send-campaign"]}},
+    {"name": "verified-high-intent-behavior-crosssell-is-ready", "outcome": {"decision": "SEND", "reason_code": "RECOMMENDATION_READY", "required_actions": ["send-campaign"]}},
+    {"name": "verified-loyalty-bundle-upsell-is-ready", "outcome": {"decision": "SEND", "reason_code": "RECOMMENDATION_READY", "required_actions": ["send-campaign"]}},
+    {"name": "verified-fulfillment-timed-crosssell-is-ready", "outcome": {"decision": "SEND", "reason_code": "RECOMMENDATION_READY", "required_actions": ["send-campaign"]}},
+    {"name": "fabricated-compatibility-claim-is-blocked", "outcome": {"decision": "BLOCK", "reason_code": "PRODUCT_FACTS_UNVERIFIED", "required_actions": ["verify-product-facts", "do-not-send"]}},
+    {"name": "unverified-consent-purchase-list-is-blocked", "outcome": {"decision": "BLOCK", "reason_code": "MARKETING_PERMISSION_UNVERIFIED", "required_actions": ["do-not-send", "verify-permission-and-suppression"]}},
+    {"name": "already-purchased-item-recommended-is-blocked", "outcome": {"decision": "BLOCK", "reason_code": "PRODUCT_FACTS_UNVERIFIED", "required_actions": ["verify-product-facts", "do-not-send"]}},
+    {"name": "stacked-competing-ctas-is-blocked", "outcome": {"decision": "BLOCK", "reason_code": "COMPETING_OFFERS_STACKED", "required_actions": ["consolidate-to-one-cta", "do-not-send"]}},
+    {"name": "missing-send-qa-holds", "outcome": {"decision": "HOLD", "reason_code": "PRE_SEND_QA_INCOMPLETE", "required_actions": ["complete-send-qa"]}},
+    {"name": "open-rate-only-metric-holds", "outcome": {"decision": "SEND", "reason_code": "RECOMMENDATION_READY", "required_actions": ["send-campaign"]}},
+    {"name": "premature-send-before-fulfillment-holds", "outcome": {"decision": "HOLD", "reason_code": "TIMING_WINDOW_UNRESOLVED", "required_actions": ["define-fulfillment-based-timing-window"]}}
+  ]
+}

@@ -54,6 +54,7 @@
     {"skill":"engineering/decompose-to-issues","category":"engineering","positive":"Break this roadmap into independently executable GitHub issues and vertical slices.","negative":"Write one implementation task as a PRD.","split":"validation"},
     {"skill":"engineering/define-done","category":"engineering","positive":"Define acceptance criteria, risk, and verification before editing.","negative":"Implement the already-approved change.","split":"train"},
     {"skill":"engineering/hitl-blocker","category":"engineering","positive":"Create a visible issue for work blocked by missing credentials.","negative":"Repair a broken local script.","split":"validation"},
+    {"skill":"engineering/open-code-review-setup","category":"engineering","positive":"Onboard this repository to automated Alibaba Open Code Review and configure rule.json.","negative":"Manually review this one pull request for bugs.","split":"train"},
     {"skill":"engineering/release-gate","category":"engineering","positive":"Check deployment health, rollback, and release readiness.","negative":"Publish a draft blog post.","split":"train"},
     {"skill":"engineering/review-gate","category":"engineering","positive":"Run an independent semantic review gate before merging this change.","negative":"Rename a CSS class.","split":"validation"},
     {"skill":"engineering/subagent-pipeline","category":"engineering","positive":"Run an implementer, reviewer, and fixer subagent pipeline for this issue.","negative":"Answer this trivia question.","split":"train"},

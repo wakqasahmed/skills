@@ -18,16 +18,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: bash skills/agentic-commerce/agent-readiness/eval/run-eval.sh
+      - run: bash eval/agentic-commerce/agent-readiness/run-eval.sh
       - name: Run approved isolated harness
         env:
           AGENT_READINESS_EVAL_HARNESS: ${{ vars.AGENT_READINESS_EVAL_HARNESS }}
-          AGENT_READINESS_EVAL_CASES: skills/agentic-commerce/agent-readiness/eval/fixtures/held-out.json
+          AGENT_READINESS_EVAL_CASES: eval/agentic-commerce/agent-readiness/fixtures/held-out.json
           AGENT_READINESS_EVAL_RESULTS: agent-readiness-eval-results.json
         run: |
           test -n "$AGENT_READINESS_EVAL_HARNESS"
           "$AGENT_READINESS_EVAL_HARNESS"
-          python3 skills/agentic-commerce/agent-readiness/eval/validate-harness-results.py --results "$AGENT_READINESS_EVAL_RESULTS"
+          python3 eval/agentic-commerce/agent-readiness/validate-harness-results.py --results "$AGENT_READINESS_EVAL_RESULTS"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

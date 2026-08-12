@@ -60,6 +60,7 @@
     "./skills/engineering/workflow-router",
     "./skills/filament/livewire-conventions",
     "./skills/laravel/laravel-security",
-    "./skills/laravel/laravel-testing"
+    "./skills/laravel/laravel-testing",
+    "./skills/engineering/open-code-review-setup"
   ]
 }

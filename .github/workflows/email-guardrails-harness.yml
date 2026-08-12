@@ -27,7 +27,7 @@ jobs:
         run: |
           test -n "$EMAIL_GUARDRAILS_HARNESS"
           test -n "$EMAIL_GUARDRAILS_HARNESS_IMAGE"
-          python3 skills/email-marketing/00-email-marketing-guardrails/eval/run_harness.py --runner "$EMAIL_GUARDRAILS_HARNESS" --image "$EMAIL_GUARDRAILS_HARNESS_IMAGE" --trials '${{ inputs.trials }}' --output email-guardrails-harness.json
+          python3 eval/email-marketing/00-email-marketing-guardrails/run_harness.py --runner "$EMAIL_GUARDRAILS_HARNESS" --image "$EMAIL_GUARDRAILS_HARNESS_IMAGE" --trials '${{ inputs.trials }}' --output email-guardrails-harness.json
       - uses: actions/upload-artifact@v4
         with:
           name: email-guardrails-harness

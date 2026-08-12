@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-EVAL_DIR = ROOT / "skills" / "agentic-commerce" / "seo-aeo-geo-audit" / "eval"
+EVAL_DIR = ROOT / "eval" / "agentic-commerce" / "seo-aeo-geo-audit"
 CASES = EVAL_DIR / "held-out-cases.json"
 CONTRACT = EVAL_DIR / "check-contract.py"
 HARNESS = EVAL_DIR / "run_harness.py"

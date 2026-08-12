@@ -26,11 +26,13 @@ if listed != actual:
 
 missing_check_commands = []
 for skill_path in (root / "skills").glob("*/*/SKILL.md"):
-    if "references/checks.md" not in skill_path.read_text():
-        continue
-    checks_path = skill_path.parent / "references" / "checks.md"
-    if not checks_path.is_file():
-        missing_check_commands.append(str(checks_path.relative_to(root)))
+    for match in re.finditer(r"`([^`]*references/checks\.md)`", skill_path.read_text()):
+        checks_path = (skill_path.parent / match.group(1)).resolve()
+        if not checks_path.is_file():
+            try:
+                missing_check_commands.append(str(checks_path.relative_to(root)))
+            except ValueError:
+                missing_check_commands.append(str(checks_path))
 
 if missing_check_commands:
     raise SystemExit("Skills reference missing check commands: " + ", ".join(missing_check_commands))
@@ -137,6 +139,7 @@ aggregate_sync_paths = {
     Path(".github/workflows/sync-check.yml"),
     Path("scripts/sync-from-source.sh"),
     Path("scripts/sync-plugin-manifest.py"),
+    Path("scripts/rewrite-cross-pack-links.py"),
 }
 for path, content in tracked_text_files():
     for repo in former_source_repos:

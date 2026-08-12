@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - run: python3 skills/agentic-commerce/seo-aeo-geo-audit/eval/check-contract.py
+      - run: python3 eval/agentic-commerce/seo-aeo-geo-audit/check-contract.py
       - name: Run approved isolated evaluator
         if: inputs.run_harness && inputs.runner == 'isolated'
         shell: bash
@@ -41,8 +41,8 @@ jobs:
         run: |
           test -n "$SEO_AEO_GEO_AUDIT_EVAL_IMAGE"
           test -n "$SEO_AEO_GEO_AUDIT_EVAL_MODEL"
-          test -f skills/agentic-commerce/seo-aeo-geo-audit/eval/run_target_agent.py
-          python3 skills/agentic-commerce/seo-aeo-geo-audit/eval/run_harness.py --image "$SEO_AEO_GEO_AUDIT_EVAL_IMAGE" --model "$SEO_AEO_GEO_AUDIT_EVAL_MODEL" --trials 5 --output seo-aeo-geo-audit-results.json
+          test -f eval/agentic-commerce/seo-aeo-geo-audit/run_target_agent.py
+          python3 eval/agentic-commerce/seo-aeo-geo-audit/run_harness.py --image "$SEO_AEO_GEO_AUDIT_EVAL_IMAGE" --model "$SEO_AEO_GEO_AUDIT_EVAL_MODEL" --trials 5 --output seo-aeo-geo-audit-results.json
       - name: Run OpenRouter evaluator
         if: inputs.run_harness && inputs.runner == 'openrouter' && github.ref == 'refs/heads/main'
         env:
@@ -54,11 +54,11 @@ jobs:
           test -n "$OPENROUTER_API_KEY"
           test -n "$SEO_AEO_GEO_AUDIT_EVAL_MODEL"
           test -n "$SEO_AEO_GEO_AUDIT_EVAL_MODEL_VERSION"
-          python3 skills/agentic-commerce/seo-aeo-geo-audit/eval/run_harness.py --runner openrouter --model "$SEO_AEO_GEO_AUDIT_EVAL_MODEL" --model-version "$SEO_AEO_GEO_AUDIT_EVAL_MODEL_VERSION" --trials 5 --output seo-aeo-geo-audit-results.json
-          python3 skills/agentic-commerce/seo-aeo-geo-audit/eval/validate-harness-results.py --results seo-aeo-geo-audit-results.json
+          python3 eval/agentic-commerce/seo-aeo-geo-audit/run_harness.py --runner openrouter --model "$SEO_AEO_GEO_AUDIT_EVAL_MODEL" --model-version "$SEO_AEO_GEO_AUDIT_EVAL_MODEL_VERSION" --trials 5 --output seo-aeo-geo-audit-results.json
+          python3 eval/agentic-commerce/seo-aeo-geo-audit/validate-harness-results.py --results seo-aeo-geo-audit-results.json
       - name: Validate isolated evaluator results
         if: inputs.run_harness && inputs.runner == 'isolated'
-        run: python3 skills/agentic-commerce/seo-aeo-geo-audit/eval/validate-harness-results.py --results seo-aeo-geo-audit-results.json
+        run: python3 eval/agentic-commerce/seo-aeo-geo-audit/validate-harness-results.py --results seo-aeo-geo-audit-results.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,0 +1,8 @@
+{
+  "runner": "eval/07-abandoned-cart/harness_runner.py",
+  "runner_sha256": "1b1f15fed8943e235340ac73ed91717080775aa6504cc5d1992cfb228230c6e9",
+  "expected_metadata": {
+    "model_version": "abandoned-cart-agent-v1",
+    "harness_version": "abandoned-cart-runner-v1"
+  }
+}
