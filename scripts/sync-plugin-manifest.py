@@ -36,7 +36,7 @@ taxonomy = {
 }
 readme_path = root / "README.md"
 readme = readme_path.read_text()
-browse_skills = re.search(r"(^## Browse Skills\s*$)([\s\S]*?)(?=^## |\Z)", readme, re.MULTILINE)
+browse_skills = re.search(r"(^## Browse Skills\s*$)([\s\S]*?)(?=^##(?!#)|\Z)", readme, re.MULTILINE)
 if not browse_skills:
     raise SystemExit("README must contain a Browse Skills section")
 
