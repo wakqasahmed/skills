@@ -139,6 +139,7 @@ aggregate_sync_paths = {
     Path(".github/workflows/sync-check.yml"),
     Path("scripts/sync-from-source.sh"),
     Path("scripts/sync-plugin-manifest.py"),
+    Path("scripts/rewrite-cross-pack-links.py"),
 }
 for path, content in tracked_text_files():
     for repo in former_source_repos:
