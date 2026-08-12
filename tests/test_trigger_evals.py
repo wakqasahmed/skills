@@ -48,7 +48,7 @@ class TriggerEvalTest(unittest.TestCase):
 
     def test_routing_uses_the_checked_in_skill_description(self):
         runner = load_runner()
-        case = next(case for case in json.loads(CASES.read_text())["cases"] if case["skill"] == "ai-visibility/ai-visibility-audit")
+        case = next(case for case in json.loads(CASES.read_text())["cases"] if case["skill"] == "engineering/clarify-work")
         description = runner.skill_description(case["skill"], ROOT)
         self.assertTrue(runner.matches(case["positive"], description))
 

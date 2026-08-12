@@ -1,9 +1,0 @@
-{
-  "schema_version": 1,
-  "required_record_fields": [
-    "case_id",
-    "outcome",
-    "runner_version",
-    "model"
-  ]
-}

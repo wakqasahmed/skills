@@ -1,8 +1,0 @@
-{
-  "runner": "eval/18-jurisdiction-compliance-routing/harness_runner.py",
-  "runner_sha256": "560cf5a75f7ded1dfd6c16da093eba2359eaaf9020eadd79978ed653b6f4ebac",
-  "expected_metadata": {
-    "model_version": "jurisdiction-compliance-routing-agent-v1",
-    "harness_version": "jurisdiction-compliance-routing-runner-v1"
-  }
-}

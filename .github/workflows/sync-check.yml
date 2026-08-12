@@ -22,14 +22,11 @@ jobs:
 
       - name: Clone source repos
         run: |
-          git clone --depth 1 https://github.com/wakqasahmed/ai-visibility-skills /tmp/ai-visibility-skills
-          git clone --depth 1 https://github.com/wakqasahmed/agentic-commerce-skills /tmp/agentic-commerce-skills
           git clone --depth 1 https://github.com/wakqasahmed/ai-engineering-workflow-skills /tmp/ai-engineering-workflow-skills
           git clone --depth 1 https://github.com/wakqasahmed/php-laravel-filament-skills /tmp/php-laravel-filament-skills
-          git clone --depth 1 https://github.com/wakqasahmed/email-marketing-skills /tmp/email-marketing-skills
 
       - name: Sync from source
-        run: scripts/sync-from-source.sh /tmp/ai-visibility-skills /tmp/agentic-commerce-skills /tmp/ai-engineering-workflow-skills /tmp/php-laravel-filament-skills /tmp/email-marketing-skills
+        run: scripts/sync-from-source.sh /tmp/ai-engineering-workflow-skills /tmp/php-laravel-filament-skills
 
       - name: Fail on drift
         id: drift

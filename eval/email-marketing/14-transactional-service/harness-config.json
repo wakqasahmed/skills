@@ -1,8 +1,0 @@
-{
-  "runner": "eval/14-transactional-service/harness_runner.py",
-  "runner_sha256": "52bca074dc73d9d6c504c1b1ddfb803a5c388d5bcf3bc9395631de667dad4b8d",
-  "expected_metadata": {
-    "model_version": "transactional-service-agent-v1",
-    "harness_version": "transactional-service-runner-v1"
-  }
-}

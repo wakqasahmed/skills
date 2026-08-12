@@ -1,1 +1,0 @@
-Checkout approval requires an authorized implementation workflow.

@@ -11,9 +11,6 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 VALIDATOR = REPOSITORY_ROOT / "scripts" / "validate-plugin.py"
 REPOSITORY_OWNER = "wakqasahmed/"
 TAXONOMY = {
-    "Agentic Commerce": {"agentic-commerce"},
-    "AI Visibility": {"ai-visibility"},
-    "Email Marketing": {"email-marketing"},
     "Engineering Workflow": {"engineering"},
     "PHP/Laravel/Filament": {"php", "laravel", "filament"},
     "Productivity/Product": {"productivity", "product"},
@@ -23,8 +20,6 @@ RETIRED_REPOSITORIES = tuple(
     for name in (
         "ai-visibility-skills",
         "agentic-commerce-skills",
-        "ai-engineering-workflow-skills",
-        "php-laravel-filament-skills",
         "email-marketing-skills",
     )
 )
@@ -45,9 +40,6 @@ class ValidatePluginTest(unittest.TestCase):
         self.assertEqual(
             re.findall(r"^### (.+)$", readme, flags=re.MULTILINE),
             [
-                "Agentic Commerce",
-                "AI Visibility",
-                "Email Marketing",
                 "Engineering Workflow",
                 "PHP/Laravel/Filament",
                 "Productivity/Product",
@@ -128,9 +120,6 @@ class ValidatePluginTest(unittest.TestCase):
         shutil.copy2(VALIDATOR, root / "scripts" / "validate-plugin.py")
         (root / ".claude-plugin").mkdir()
         skill_paths = [
-            "skills/ai-visibility/ai-visibility-skill",
-            "skills/agentic-commerce/agentic-commerce-skill",
-            "skills/email-marketing/email-marketing-skill",
             "skills/engineering/engineering-skill",
             "skills/php/php-skill",
             "skills/laravel/laravel-skill",
@@ -163,7 +152,7 @@ class ValidatePluginTest(unittest.TestCase):
 
     def test_rejects_retired_repositories_outside_the_readme(self) -> None:
         root = self.make_repository()
-        retired_reference = root / "skills" / "ai-visibility" / "reference.md"
+        retired_reference = root / "skills" / "engineering" / "reference.md"
         retired_reference.write_text("\n".join(RETIRED_REPOSITORIES))
         subprocess.run(["git", "add", str(retired_reference.relative_to(root))], cwd=root, check=True)
 
@@ -171,7 +160,7 @@ class ValidatePluginTest(unittest.TestCase):
 
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("former source repos", result.stderr)
-        self.assertIn("skills/ai-visibility/reference.md", result.stderr)
+        self.assertIn("skills/engineering/reference.md", result.stderr)
         for repository in RETIRED_REPOSITORIES:
             self.assertIn(repository, result.stderr)
 
@@ -203,7 +192,7 @@ class ValidatePluginTest(unittest.TestCase):
 
     def test_rejects_a_skill_with_missing_check_commands(self) -> None:
         root = self.make_repository()
-        skill = root / "skills" / "agentic-commerce" / "agentic-commerce-skill" / "SKILL.md"
+        skill = root / "skills" / "engineering" / "engineering-skill" / "SKILL.md"
         skill.write_text("# Example\n\nRun `references/checks.md`.\n")
         subprocess.run(["git", "add", str(skill.relative_to(root))], cwd=root, check=True)
 
@@ -212,7 +201,7 @@ class ValidatePluginTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("missing check commands", result.stderr)
         self.assertIn(
-            "skills/agentic-commerce/agentic-commerce-skill/references/checks.md",
+            "skills/engineering/engineering-skill/references/checks.md",
             result.stderr,
         )
 
@@ -242,7 +231,7 @@ class ValidatePluginTest(unittest.TestCase):
         readme.write_text(
             readme.read_text()
             .replace(f"### Engineering Workflow\n{engineering_skill}", "### Engineering Workflow\n")
-            .replace("### AI Visibility\n", f"### AI Visibility\n{engineering_skill}")
+            .replace("### PHP/Laravel/Filament\n", f"### PHP/Laravel/Filament\n{engineering_skill}")
         )
         subprocess.run(["git", "add", "README.md"], cwd=root, check=True)
 
