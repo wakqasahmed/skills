@@ -25,7 +25,7 @@
       "skill": "engineering/changesets-release",
       "category": "engineering",
       "positive": "Record this package release with Changesets and semver.",
-      "negative": "Commit a one-off application bug fix.",
+      "negative": "Fix a typo in this component's inline comment.",
       "split": "validation"
     },
     {
@@ -159,6 +159,41 @@
       "category": "productivity",
       "positive": "Create a handover so a fresh agent can continue this unfinished work with context.",
       "negative": "Summarize a completed task for a customer.",
+      "split": "train"
+    },
+    {
+      "skill": "engineering/diagnose",
+      "category": "engineering",
+      "positive": "This API is throwing errors after deploy, help me diagnose the failing regression.",
+      "negative": "Add a new environment variable to the deployment config file.",
+      "split": "train"
+    },
+    {
+      "skill": "engineering/external-pr-style",
+      "category": "engineering",
+      "positive": "I'm opening a PR against an upstream repo we don't own, write it in natural human prose.",
+      "negative": "Optimize this SQL query for faster page loads.",
+      "split": "validation"
+    },
+    {
+      "skill": "engineering/git-guardrails-claude-code",
+      "category": "engineering",
+      "positive": "I want a hook to block dangerous git commands like force-push before Claude ever executes them.",
+      "negative": "Explain what this Python function does line by line.",
+      "split": "train"
+    },
+    {
+      "skill": "engineering/resolving-merge-conflicts",
+      "category": "engineering",
+      "positive": "I'm in the middle of a rebase and git says these files conflict, help me resolve it.",
+      "negative": "Explain how this authentication middleware works.",
+      "split": "validation"
+    },
+    {
+      "skill": "engineering/wizard",
+      "category": "engineering",
+      "positive": "Generate an interactive script that walks our new hire through setting up credentials, since I can't do it for them.",
+      "negative": "Refactor this component to remove duplicated logic.",
       "split": "train"
     }
   ]
