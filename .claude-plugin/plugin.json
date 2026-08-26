@@ -21,6 +21,11 @@
     "./skills/filament/livewire-conventions",
     "./skills/laravel/laravel-security",
     "./skills/laravel/laravel-testing",
-    "./skills/engineering/open-code-review-setup"
+    "./skills/engineering/open-code-review-setup",
+    "./skills/engineering/diagnose",
+    "./skills/engineering/external-pr-style",
+    "./skills/engineering/git-guardrails-claude-code",
+    "./skills/engineering/resolving-merge-conflicts",
+    "./skills/engineering/wizard"
   ]
 }

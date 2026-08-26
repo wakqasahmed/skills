@@ -13,6 +13,7 @@ Use this when a repository needs traceable AI assistance metadata in GitHub whil
 - Never guess the model name. Read the authoritative resolved model+version from the runtime or orchestrator; a product alias is not evidence of a model ID.
 - Include a run URL when the work was produced by GitHub Actions or another traceable runner.
 - Public issues, PRs, comments, and review records must never include credential values or local credential-file paths. Use `Credential details: [redacted]` instead.
+- Never paste a full `https://github.com/...` URL to a third-party issue/PR into a private tracker/automation repo's own PR body, commit message, or issue text (e.g. test-plan notes citing which PRs a script nudged). GitHub creates a "mentioned this pull request" cross-reference on the *target* PR's public timeline regardless of the referencing repo's visibility — non-collaborators can't open the private repo, but they do see your username and the referencing PR/commit's title. Reference it as bare `owner/repo#123` text (no `github.com` domain) instead; that form doesn't trigger the backlink. If a leak already happened, renaming the private PR to a neutral title retroactively fixes what's displayed, since GitHub renders the title live at read time.
 
 ## Agent Labels
 
@@ -146,6 +147,12 @@ Use no repeated fields or other nonblank text in that comment.
 Open Code Review emits latest-head inline findings as `github-actions[bot]` comments with an `<!-- ocr-... -->` marker. The gate fails on an undispositioned latest-head OCR finding. Only repository owners, members, or collaborators can record a disposition. Every disposition requires a one-sentence reason; a comment explicitly marked `Blocking:` must be `fixed`. Use that marker only for correctness, security, data integrity, or acceptance-criteria findings. Style, wording, speculative defensive suggestions, and refactor preferences may be deferred or declined with a record, rather than generating bulk churn.
 
 The `OCR disposition gate` workflow rechecks after Open Code Review completes and whenever a PR comment is created or edited. An active repository ruleset must require its exact `OCR disposition gate` status context on the default branch; do not rely on an agent manually running the command above. The gate accepts retained labels only when they are present in the base-ref `support/ai-engineering-workflow/legacy-agent-labels.json` audit baseline and recorded as legacy data. It validates every other label against the resolved model ID and rejects any unrecorded agent label. Never add a legacy label in the PR body to bypass this check.
+
+## Compression pass
+
+Technique adapted from [mattpocock/skills — caveman](https://github.com/mattpocock/skills/blob/main/skills/misc/caveman/SKILL.md) (filler/hedge/pleasantry stripping), applied to natural prose rather than caveman's fragment style — added 2026-08-26 alongside the same addition to `external-pr-style`.
+
+Every prose field this skill produces — PR update comments, OCR disposition `Reason:` lines, metadata limitation notes — gets a compression pass before posting: strip pleasantries/hedging ("I'd be happy to", "please note that", "it's worth mentioning", "certainly"), filler intensifiers ("just", "really", "basically", "actually", "simply"), and restated context the reader already has. Keep full sentences and natural grammar — this is a compression pass on the draft, not a fragment-dropping rewrite. The disposition `Reason:` field is explicitly one concise sentence already; apply the same discipline to every other free-text field this skill writes, including the PR update comment body.
 
 ## Verification
 

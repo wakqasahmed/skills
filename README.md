@@ -29,12 +29,17 @@ skills.sh does not support repository-defined marketplace groups. Use this categ
 - [Clarify Work](skills/engineering/clarify-work/)
 - [Decompose to Issues](skills/engineering/decompose-to-issues/)
 - [Define Done](skills/engineering/define-done/)
+- [Diagnose](skills/engineering/diagnose/)
+- [External PR Style](skills/engineering/external-pr-style/)
+- [Git Guardrails (Claude Code)](skills/engineering/git-guardrails-claude-code/)
 - [HITL Blocker](skills/engineering/hitl-blocker/)
 - [Open Code Review Setup](skills/engineering/open-code-review-setup/)
 - [Release Gate](skills/engineering/release-gate/)
+- [Resolving Merge Conflicts](skills/engineering/resolving-merge-conflicts/)
 - [Review Gate](skills/engineering/review-gate/)
 - [Subagent Pipeline](skills/engineering/subagent-pipeline/)
 - [To PRD](skills/engineering/to-prd/)
+- [Wizard](skills/engineering/wizard/)
 - [Workflow Router](skills/engineering/workflow-router/)
 
 ### PHP/Laravel/Filament
